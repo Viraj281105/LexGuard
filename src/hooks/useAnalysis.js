@@ -10,7 +10,7 @@ import { DEMO_RESULT } from '../constants/demo.js';
 // -----------------------------------------------------------------------------
 
 /**
- * @typedef {'landing'|'idle'|'uploading'|'analyzing'|'complete'|'error'|'demo'} AppState
+ * @typedef {'landing'|'idle'|'uploading'|'analyzing'|'complete'|'error'} AppState
  * Frozen enum of all valid application states in the LexGuard workflow.
  */
 export const AppStates = Object.freeze({
@@ -20,7 +20,6 @@ export const AppStates = Object.freeze({
   ANALYZING: 'analyzing',
   COMPLETE: 'complete',
   ERROR: 'error',
-  DEMO: 'demo',
 });
 
 // -----------------------------------------------------------------------------
@@ -218,8 +217,9 @@ export function useAnalysis() {
     // Set uploading state and remember the file name
     dispatch({ type: ActionTypes.SET_UPLOAD, payload: file.name });
 
+    let text;
     try {
-      const text = await extractTextFromPDF(file);
+      text = await extractTextFromPDF(file);
       dispatch({ type: ActionTypes.SET_RAW_TEXT, payload: text });
     } catch (e) {
       dispatch({ type: ActionTypes.SET_ERROR, payload: e.message || 'Failed to extract text from PDF.' });
@@ -230,13 +230,12 @@ export function useAnalysis() {
     dispatch({ type: ActionTypes.SET_ANALYZING });
 
     try {
-      const result = await analyzeContract(state.rawText, onStageUpdate);
+      const result = await analyzeContract(text, onStageUpdate);
       dispatch({ type: ActionTypes.SET_COMPLETE, payload: result });
     } catch (e) {
       dispatch({ type: ActionTypes.SET_ERROR, payload: e.message || 'Analysis failed.' });
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state.rawText]);
+  }, [onStageUpdate]);
 
   // ---------------------------------------------------------------------------
   // Action: analyze raw pasted text

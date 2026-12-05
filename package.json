@@ -11,13 +11,11 @@
     "deploy": "vite build && firebase deploy"
   },
   "dependencies": {
-    "@google/generative-ai": "^0.24.1",
     "@radix-ui/react-progress": "^1.1.0",
     "@radix-ui/react-separator": "^1.1.0",
     "@radix-ui/react-tabs": "^1.1.2",
     "@radix-ui/react-toggle": "^1.1.0",
     "clsx": "^2.1.1",
-    "firebase": "^12.13.0",
     "framer-motion": "^11.15.0",
     "lucide-react": "^0.469.0",
     "pdfjs-dist": "^4.9.155",

@@ -1,7 +1,6 @@
-import React, { useCallback, lazy, Suspense, useReducer } from "react";
+import React from "react";
 import { Scale } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { analyzeContract } from "./lib/ai";
 import { useAnalysis } from "./hooks/useAnalysis";
 import LandingPage from "./components/LandingPage";
 import UploadScreen from "./components/UploadScreen";
@@ -20,13 +19,13 @@ const ErrorScreen = ({ errorMessage, onDismiss }) => (
   </div>
 );
 
-// Header component – persistent across screens
+// Header component â€“ persistent across screens
 const Header = () => (
   <header className="fixed top-0 left-0 right-0 z-50" style={{ height: 56, background: '#0A0A0F', borderBottom: '1px solid #22222E' }}>
     <div className="flex items-center h-full" style={{ padding: '0 24px' }}>
       <Scale size={20} strokeWidth={1.8} style={{ color: '#C8A97E', flexShrink: 0 }} />
       <h1 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontWeight: 600, color: '#C8A97E', fontSize: '1.2rem', marginLeft: 10 }}>LexGuard</h1>
-      <span style={{ color: '#9A9490', margin: '0 10px', fontSize: '0.6rem' }}>●</span>
+      <span style={{ color: '#9A9490', margin: '0 10px', fontSize: '0.6rem' }}>â—</span>
       <span style={{ fontFamily: "'DM Sans', system-ui, sans-serif", fontSize: '0.82rem', color: '#9A9490' }}>Read before you bleed.</span>
     </div>
   </header>
@@ -70,16 +69,6 @@ const App = () => {
         return <PipelineScreen currentStage={currentStage} currentStageLabel={currentStageLabel} fileName={fileName} />;
 
       case "complete":
-        return (
-          <DashboardScreen
-            analysisResult={analysisResult}
-            fileName={fileName}
-            isPlainEnglish={isPlainEnglish}
-            onTogglePlainEnglish={togglePlainEnglish}
-            onReset={reset}
-          />
-        );
-      case "demo":
         return (
           <DashboardScreen
             analysisResult={analysisResult}
