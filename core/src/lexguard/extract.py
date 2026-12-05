@@ -1,4 +1,4 @@
-"""Text extraction. PDF/DOCX support is optional (extras) so the core stays light."""
+"""Text extraction (.txt/.md/.pdf/.docx) with optional local OCR fallback for scanned PDFs."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -20,17 +20,38 @@ def _check(text: str) -> str:
     return text
 
 
+def _ocr_pdf(doc) -> str:
+    """Run local RapidOCR over rendered PDF pages if `rapidocr-onnxruntime` is installed."""
+    try:
+        from rapidocr_onnxruntime import RapidOCR
+    except ImportError:
+        return ""
+    engine = RapidOCR()
+    pages: list[str] = []
+    for page in doc:
+        png = page.get_pixmap(dpi=200).tobytes("png")
+        result, _ = engine(png)
+        if result:
+            pages.append("\n".join(line[1] for line in result))
+    return "\n\n".join(pages).strip()
+
+
 def extract_pdf(path: Path) -> str:
     try:
-        import fitz  # PyMuPDF
+        import pymupdf
     except ImportError as e:  # pragma: no cover
         raise UnsupportedFormatError("Install lexguard-core[pdf] to read PDFs.") from e
-    doc = fitz.open(path)
+    doc = pymupdf.open(path)
     if doc.needs_pass:
         raise EncryptedDocumentError("The PDF is password-protected.")
     text = "\n\n".join(page.get_text() for page in doc).strip()
     if len(text) < MIN_CHARS:
-        raise ScannedDocumentError("No selectable text found; the PDF looks scanned (OCR needed).")
+        ocr_text = _ocr_pdf(doc)
+        if len(ocr_text) >= MIN_CHARS:
+            return _check(ocr_text)
+        raise ScannedDocumentError(
+            "No selectable text found; install lexguard-core[ocr] for scanned PDFs or upload a text PDF."
+        )
     return _check(text)
 
 
