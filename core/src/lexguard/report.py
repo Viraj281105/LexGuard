@@ -26,6 +26,13 @@ def to_markdown(a: Analysis) -> str:
         if c.redline:
             out += ["", f"**Suggested redline:** {c.redline.suggested}", f"*Why:* {c.redline.reasoning}"]
         out.append("")
+    if a.playbook_violations:
+        out += [
+            "## Playbook Violations",
+            *[f"- {_ICON[v.severity.value]} **{v.rule_id}** ({v.category.value}): {v.message}"
+              for v in a.playbook_violations],
+            "",
+        ]
     if a.missing_protections:
         out += ["## Missing protections", *[f"- {m}" for m in a.missing_protections], ""]
     if a.warnings:

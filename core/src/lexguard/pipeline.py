@@ -67,6 +67,7 @@ def analyze(
     chunk_chars: int = 30000,
     min_confidence: float = 0.0,
     use_cache: bool = True,
+    playbook=None,
 ) -> Analysis:
     """Analyse contract text and return a validated, quote-verified ``Analysis``."""
     text = (text or "").strip()
@@ -112,4 +113,8 @@ def analyze(
 
     if use_cache:
         _CACHE[key] = analysis.model_copy(deep=True)
+    if playbook is not None:
+        from .playbook import evaluate_playbook
+
+        analysis.playbook_violations = evaluate_playbook(analysis, playbook)
     return analysis

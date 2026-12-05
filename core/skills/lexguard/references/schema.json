@@ -245,6 +245,41 @@
       "title": "Parties",
       "type": "object"
     },
+    "PlaybookViolation": {
+      "additionalProperties": false,
+      "properties": {
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "category": {
+          "$ref": "#/$defs/ClauseCategory"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "clause_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Clause Ids",
+          "type": "array"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        }
+      },
+      "required": [
+        "rule_id",
+        "category",
+        "message",
+        "severity"
+      ],
+      "title": "PlaybookViolation",
+      "type": "object"
+    },
     "Redline": {
       "additionalProperties": false,
       "properties": {
@@ -447,6 +482,14 @@
         "$ref": "#/$defs/LegalSource"
       },
       "title": "Legal Sources",
+      "type": "array"
+    },
+    "playbook_violations": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/PlaybookViolation"
+      },
+      "title": "Playbook Violations",
       "type": "array"
     },
     "warnings": {

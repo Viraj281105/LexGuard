@@ -96,6 +96,14 @@ class Meta(_Base):
     created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
 
 
+class PlaybookViolation(_Base):
+    rule_id: str
+    category: ClauseCategory
+    message: str
+    clause_ids: list[str] = []
+    severity: Severity
+
+
 class Analysis(_Base):
     schema_version: Literal["lexguard.analysis/1.0"] = SCHEMA_VERSION
     contract_type: str
@@ -109,6 +117,7 @@ class Analysis(_Base):
     clauses: list[Clause]
     missing_protections: list[str] = []
     legal_sources: list[LegalSource] = []
+    playbook_violations: list[PlaybookViolation] = []
     warnings: list[str] = []
     disclaimer: str = DISCLAIMER
     meta: Meta
