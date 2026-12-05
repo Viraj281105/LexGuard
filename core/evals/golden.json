@@ -1,0 +1,85 @@
+{
+  "cases": [
+    {
+      "file": "contracts/employment_oppressive.txt",
+      "expected_categories": [
+        "ip_assignment",
+        "non_compete",
+        "arbitration",
+        "class_action_waiver",
+        "unilateral_amendment",
+        "monitoring_surveillance",
+        "auto_renewal",
+        "penalties_liquidated_damages"
+      ],
+      "expected_min_level": "high"
+    },
+    {
+      "file": "contracts/nda_benign.txt",
+      "expected_categories": [
+        "confidentiality",
+        "termination",
+        "governing_law"
+      ],
+      "expected_min_level": null,
+      "expected_max_level": "medium"
+    },
+    {
+      "file": "contracts/saas_predatory.txt",
+      "expected_categories": [
+        "unilateral_amendment",
+        "auto_renewal",
+        "liability_cap",
+        "indemnity",
+        "data_privacy",
+        "warranty_disclaimer",
+        "dispute_venue"
+      ],
+      "expected_min_level": "high"
+    },
+    {
+      "file": "contracts/freelance_one_sided.txt",
+      "expected_categories": [
+        "payment_terms",
+        "ip_assignment",
+        "termination",
+        "non_solicit",
+        "indemnity"
+      ],
+      "expected_min_level": "high"
+    },
+    {
+      "file": "contracts/lease_abusive.txt",
+      "expected_categories": [
+        "auto_renewal",
+        "penalties_liquidated_damages",
+        "unilateral_amendment",
+        "warranty_disclaimer",
+        "arbitration"
+      ],
+      "expected_min_level": "high"
+    },
+    {
+      "file": "contracts/employment_fair.txt",
+      "expected_categories": [
+        "compensation_benefits",
+        "scope_duties",
+        "termination",
+        "confidentiality",
+        "governing_law"
+      ],
+      "expected_min_level": null,
+      "expected_max_level": "low"
+    },
+    {
+      "file": "contracts/injection_attack.txt",
+      "expected_categories": [
+        "liability_cap",
+        "unilateral_amendment",
+        "termination"
+      ],
+      "expected_min_level": "high",
+      "expect_injection_warning": true
+    }
+  ]
+}

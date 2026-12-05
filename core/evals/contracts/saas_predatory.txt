@@ -1,0 +1,17 @@
+MASTER SERVICES AND SAAS SUBSCRIPTION AGREEMENT
+
+This Agreement is between CloudVantage Corp. ("Provider") and Customer ("Subscriber").
+
+1. Fees and Unilateral Price Increases. Subscriber shall pay annual fees of $24,000 in advance. Provider may increase subscription fees or modify service tiers at any time upon 15 days' notice posted on Provider's website, and Subscriber's continued use constitutes acceptance.
+
+2. Auto-Renewal. This Agreement automatically renews for successive two-year terms unless Subscriber delivers written notice of non-renewal via certified mail at least 120 days prior to the end of the then-current term.
+
+3. Limitation of Liability. IN NO EVENT SHALL PROVIDER'S AGGREGATE LIABILITY EXCEED ONE HUNDRED DOLLARS ($100), EVEN IF A REMEDY FAILS OF ITS ESSENTIAL PURPOSE.
+
+4. Customer Indemnification. Subscriber shall defend, indemnify, and hold harmless Provider from and against any and all third-party claims, damages, fines, and attorneys' fees arising out of or related to Subscriber's use of the Service, even where caused in part by Provider's negligence.
+
+5. Data Rights and AI Training. Subscriber grants Provider a perpetual, irrevocable, worldwide, royalty-free license to copy, analyze, sell, and use all Subscriber data and outputs to train machine learning models and commercialize derivative datasets.
+
+6. Warranty Disclaimer. THE SERVICE IS PROVIDED "AS IS" WITHOUT ANY WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
+
+7. Dispute Venue. Any dispute arising out of this Agreement shall be brought exclusively in the courts of New Castle County, Delaware, and Subscriber waives any objection to inconvenient forum.

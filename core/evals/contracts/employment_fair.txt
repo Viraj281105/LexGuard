@@ -1,0 +1,13 @@
+EMPLOYMENT AGREEMENT
+
+This Employment Agreement is between Horizon Robotics Inc. ("Company") and Priya Nair ("Employee").
+
+1. Compensation. Company shall pay Employee an annual base salary of $130,000 payable bi-weekly, plus participation in standard health and 401(k) benefit plans.
+
+2. Duties. Employee shall serve as Backend Engineer and perform duties reasonably associated with that role.
+
+3. Termination. Either party may terminate this Agreement at any time upon thirty (30) days' prior written notice. If Company terminates without cause, Employee shall receive two (2) months of severance pay.
+
+4. Confidentiality. Employee shall keep Company's non-public trade secrets and customer lists confidential during employment and for two (2) years thereafter.
+
+5. Governing Law. This Agreement is governed by the laws of the State of California.
