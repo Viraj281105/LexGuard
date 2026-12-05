@@ -42,23 +42,24 @@ pytest -q
 ```
 Exit codes: `0` low/medium · `1` high · `2` critical · `10` engine error · `11` file not found.
 
-### 2. API + web app
+### 2. API + web app (one command on Windows)
+```bash
+# Put GROQ_API_KEY in core/.env first, then from repo root:
+npm install && npm run dev:all
+```
+This starts FastAPI on `http://127.0.0.1:18473` and the React UI on `http://localhost:18474`.
+
+Or run them manually in two terminals:
 ```bash
 # terminal 1 (core/)
 export LEXGUARD_API_KEYS=devkey                     # unset = auth DISABLED (dev only)
 uvicorn lexguard.api:create_app --factory --port 18473
 # terminal 2 (repo root)
 cp .env.example .env                                # set VITE_API_KEY=devkey
-npm install && npm run dev
+npm install && npm run dev -- --port 18474
 ```
 API env vars: `GROQ_API_KEY`, `LEXGUARD_API_KEYS`, `LEXGUARD_RATE_LIMIT` (per min, default 10), `LEXGUARD_MAX_UPLOAD` (bytes), `LEXGUARD_CORS_ORIGINS`, `GOOGLE_TTS_KEY` (optional, for `/v1/tts`).
 Endpoints: `POST /v1/analyze`, `POST /v1/analyze/file`, `POST /v1/tts`, `GET /v1/schema`, `GET /health`.
-
-### 3. Docker
-```bash
-cd core && docker build -t lexguard-api .
-docker run -p 8080:8080 -e GROQ_API_KEY -e LEXGUARD_API_KEYS lexguard-api
-```
 
 ## Using LexGuard from AI agents
 See [docs/AGENTS.md](docs/AGENTS.md) for MCP and skill setup.
