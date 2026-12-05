@@ -47,6 +47,9 @@ export default function DashboardScreen({
     lowCount,
     clauses,
     legalSources = [],
+    warnings = [],
+    missingProtections = [],
+    disclaimer = "LexGuard provides automated analysis for information only. It is not legal advice. Consult a qualified lawyer before signing.",
   } = analysisResult;
 
   const filteredClauses = clauses.filter((c) => 
@@ -75,7 +78,7 @@ export default function DashboardScreen({
 {legalSources.length > 0 && (
             <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#C8A97E]/10 border border-[#C8A97E]/30">
               <Search className="w-3 h-3 text-[#C8A97E]" />
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-[#C8A97E]">Search Grounded</span>
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-[#C8A97E]">Cited Sources</span>
             </div>
           )}
         </div>
@@ -192,7 +195,7 @@ export default function DashboardScreen({
         <div className="surface-glass rounded-2xl p-6 mt-6">
           <h3 className="text-[10px] font-semibold uppercase tracking-widest text-[#C8A97E] mb-4 flex items-center gap-2">
             <Search className="w-3.5 h-3.5" />
-            Grounded Legal Sources
+            Cited Legal Sources (AI-suggested, verify before relying)
           </h3>
           <div className="space-y-3">
             {legalSources.map((source, idx) => (
@@ -217,6 +220,28 @@ export default function DashboardScreen({
           </div>
         </div>
       )}
+
+      {/* MISSING PROTECTIONS */}
+      {missingProtections.length > 0 && (
+        <div className="surface-glass rounded-2xl p-6 mt-6">
+          <h3 className="text-[10px] font-semibold uppercase tracking-widest text-[#C8A97E] mb-3">
+            Missing Protections
+          </h3>
+          <ul className="list-disc pl-5 space-y-1 text-sm text-white/90">
+            {missingProtections.map((m, i) => <li key={i}>{m}</li>)}
+          </ul>
+        </div>
+      )}
+
+      {/* WARNINGS */}
+      {warnings.length > 0 && (
+        <div role="alert" className="mt-6 rounded-xl border border-[#FF8C00]/40 bg-[#FF8C00]/10 p-4 text-sm text-[#FFB866]">
+          {warnings.map((w, i) => <p key={i}>⚠ {w}</p>)}
+        </div>
+      )}
+
+      {/* DISCLAIMER */}
+      <p className="mt-8 text-xs text-[#9A9490] text-center">{disclaimer}</p>
     </div>
   );
 }

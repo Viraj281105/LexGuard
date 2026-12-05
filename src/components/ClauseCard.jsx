@@ -117,16 +117,13 @@ export default function ClauseCard({ clause, isPlainEnglish = false }) {
 
     try {
       // Step 1: Call Google Cloud TTS REST API with Neural2-D male voice
-      const ttsUrl = `https://texttospeech.googleapis.com/v1/text:synthesize?key=${import.meta.env.VITE_GOOGLE_TTS_KEY}`;
-
-      const res = await fetch(ttsUrl, {
+      // The Google TTS key now lives on the backend; the browser only calls our proxy.
+      const apiUrl = (import.meta.env.VITE_API_URL || "http://localhost:18473").replace(/\/$/, "");
+      const apiKey = import.meta.env.VITE_API_KEY || "";
+      const res = await fetch(`${apiUrl}/v1/tts`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          input: { text: courtroom.prosecution },
-          voice: { languageCode: "en-US", name: "en-US-Neural2-D", ssmlGender: "MALE" },
-          audioConfig: { audioEncoding: "MP3", pitch: -2, speakingRate: 0.9 },
-        }),
+        headers: { "Content-Type": "application/json", ...(apiKey ? { "X-API-Key": apiKey } : {}) },
+        body: JSON.stringify({ text: courtroom.prosecution }),
       });
 
       if (!res.ok) throw new Error("TTS request failed");
