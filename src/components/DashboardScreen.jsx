@@ -1,10 +1,11 @@
 /** Main analysis dashboard showing clause cards, vitals, and grounded legal sources. */
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FileText, ArrowLeft, ToggleLeft, ToggleRight, AlertTriangle, Search, ExternalLink } from "lucide-react";
+import { FileText, ArrowLeft, ToggleLeft, ToggleRight, AlertTriangle, Search, ExternalLink, Download, Eye, X } from "lucide-react";
 import clsx from "clsx";
 import VitalsPanel from "./VitalsPanel";
 import ClauseCard from "./ClauseCard";
+import { toMarkdownReport } from "../lib/report";
 
 const SEVERITY_FILTERS = ["All", "Critical", "High", "Medium", "Low"];
 
@@ -24,11 +25,53 @@ const SEVERITY_FILTERS = ["All", "Critical", "High", "Medium", "Low"];
 export default function DashboardScreen({
   analysisResult,
   fileName,
+  rawText = "",
   isPlainEnglish,
   onTogglePlainEnglish,
   onReset,
 }) {
   const [activeFilter, setActiveFilter] = useState("All");
+  const [showContract, setShowContract] = useState(false);
+  const [highlightQuote, setHighlightQuote] = useState("");
+  const markRef = useRef(null);
+
+  useEffect(() => {
+    if (showContract && highlightQuote && markRef.current) {
+      markRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }, [showContract, highlightQuote]);
+
+  const handleDownloadReport = () => {
+    const md = toMarkdownReport(analysisResult, fileName);
+    const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${(fileName || "contract").replace(/\.[^.]+$/, "")}-lexguard-report.md`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleLocate = (quote) => {
+    setHighlightQuote(quote);
+    setShowContract(true);
+  };
+
+  const renderHighlightedText = () => {
+    if (!highlightQuote) return rawText;
+    const idx = rawText.toLowerCase().indexOf(highlightQuote.slice(0, 60).toLowerCase());
+    if (idx === -1) return rawText;
+    const end = Math.min(rawText.length, idx + highlightQuote.length);
+    return (
+      <>
+        {rawText.slice(0, idx)}
+        <mark ref={markRef} className="bg-[#C8A97E]/30 text-white px-1 rounded">
+          {rawText.slice(idx, end)}
+        </mark>
+        {rawText.slice(end)}
+      </>
+    );
+  };
 
   if (!analysisResult) return null;
 
@@ -83,8 +126,26 @@ export default function DashboardScreen({
           )}
         </div>
 
-        <button
-          onClick={onTogglePlainEnglish}
+        <div className="flex items-center gap-4">
+          {rawText && (
+            <button
+              onClick={() => setShowContract((v) => !v)}
+              className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg border border-[#22222E] text-[#9A9490] hover:text-white hover:border-[#C8A97E]/50 transition-colors"
+            >
+              <Eye className="w-3.5 h-3.5" />
+              {showContract ? "Hide Contract" : "View Contract"}
+            </button>
+          )}
+          <button
+            onClick={handleDownloadReport}
+            aria-label="Download Markdown report"
+            className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg border border-[#22222E] text-[#9A9490] hover:text-white hover:border-[#C8A97E]/50 transition-colors"
+          >
+            <Download className="w-3.5 h-3.5" />
+            Export .md
+          </button>
+          <button
+            onClick={onTogglePlainEnglish}
           aria-label="Toggle plain English mode"
           aria-pressed={isPlainEnglish}
           className="flex items-center gap-2 text-sm font-medium transition-colors hover:text-white"
@@ -98,7 +159,29 @@ export default function DashboardScreen({
             <ToggleLeft className="w-6 h-6 text-[#9A9490]" />
           )}
         </button>
+        </div>
       </div>
+
+      {/* SOURCE CONTRACT VIEWER */}
+      {showContract && rawText && (
+        <div className="surface-glass rounded-2xl p-5 mb-8 border border-[#C8A97E]/30">
+          <div className="flex items-center justify-between mb-3">
+            <h3 className="text-xs font-semibold uppercase tracking-widest text-[#C8A97E]">
+              Source Contract Text
+            </h3>
+            <button
+              onClick={() => setShowContract(false)}
+              aria-label="Close contract viewer"
+              className="text-[#9A9490] hover:text-white"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+          <pre className="whitespace-pre-wrap text-xs leading-relaxed text-white/80 max-h-72 overflow-y-auto font-sans">
+            {renderHighlightedText()}
+          </pre>
+        </div>
+      )}
 
       {/* METADATA SUMMARY */}
       <div className="grid grid-cols-3 gap-4 mb-8">
@@ -164,7 +247,11 @@ export default function DashboardScreen({
               exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.3 }}
             >
-              <ClauseCard clause={clause} isPlainEnglish={isPlainEnglish} />
+              <ClauseCard
+                clause={clause}
+                isPlainEnglish={isPlainEnglish}
+                onLocate={rawText ? handleLocate : undefined}
+              />
             </motion.div>
           ))}
           {filteredClauses.length === 0 && (

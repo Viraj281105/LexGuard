@@ -73,6 +73,7 @@ const App = () => {
           <DashboardScreen
             analysisResult={analysisResult}
             fileName={fileName}
+            rawText={rawText}
             isPlainEnglish={isPlainEnglish}
             onTogglePlainEnglish={togglePlainEnglish}
             onReset={reset}

@@ -63,7 +63,7 @@ function SectionLabel({ children }) {
  *   instead of formal legal analysis.
  * @returns {React.ReactElement|null}
  */
-export default function ClauseCard({ clause, isPlainEnglish = false }) {
+export default function ClauseCard({ clause, isPlainEnglish = false, onLocate }) {
   const [courtroomTab, setCourtroomTab] = useState("prosecution");
   const [ttsState, setTtsState] = useState("idle");
   const audioRef = useRef(null);
@@ -73,6 +73,7 @@ export default function ClauseCard({ clause, isPlainEnglish = false }) {
   useEffect(() => {
     return () => {
       try { sourceRef.current?.stop(); } catch {}
+      try { window.speechSynthesis?.cancel(); } catch {}
       try {
         if (audioRef.current && audioRef.current.state !== "closed") {
           audioRef.current.close();
@@ -97,27 +98,33 @@ export default function ClauseCard({ clause, isPlainEnglish = false }) {
   } = clause;
 
   // ── TTS Handler ──
-  // This handler manages a 3-state lifecycle: idle → loading → playing.
-  // It calls the Google Cloud Text-to-Speech REST API with the prosecution
-  // argument text, receives base64-encoded MP3 audio, decodes it into a
-  // raw ArrayBuffer, then plays it through the Web Audio API.
-  // The audioRef and sourceRef are used for cleanup on unmount.
+  // Tries the backend /v1/tts proxy first, and falls back to the browser's
+  // built-in SpeechSynthesis API so audio works 100% locally with no extra keys.
   const handleTTS = async () => {
-    // If already playing, stop the current audio source and reset to idle
     if (ttsState === "playing") {
       try { sourceRef.current?.stop(); } catch {}
+      try { window.speechSynthesis?.cancel(); } catch {}
       setTtsState("idle");
       return;
     }
-
-    // Guard against double-clicks while audio is loading
     if (ttsState === "loading") return;
-
     setTtsState("loading");
 
+    const playBrowserTTS = () => {
+      if (typeof window === "undefined" || !window.speechSynthesis) {
+        setTtsState("idle");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(courtroom.prosecution);
+      utter.rate = 0.95;
+      utter.onend = () => setTtsState("idle");
+      utter.onerror = () => setTtsState("idle");
+      setTtsState("playing");
+      window.speechSynthesis.speak(utter);
+    };
+
     try {
-      // Step 1: Call Google Cloud TTS REST API with Neural2-D male voice
-      // The Google TTS key now lives on the backend; the browser only calls our proxy.
       const apiUrl = (import.meta.env.VITE_API_URL || "http://localhost:18473").replace(/\/$/, "");
       const apiKey = import.meta.env.VITE_API_KEY || "";
       const res = await fetch(`${apiUrl}/v1/tts`, {
@@ -126,37 +133,30 @@ export default function ClauseCard({ clause, isPlainEnglish = false }) {
         body: JSON.stringify({ text: courtroom.prosecution }),
       });
 
-      if (!res.ok) throw new Error("TTS request failed");
+      if (!res.ok) {
+        playBrowserTTS();
+        return;
+      }
 
-      // Step 2: Extract the base64-encoded audio from the JSON response
       const data = await res.json();
-      const audioContent = data.audioContent;
-
-      // Step 3: Decode base64 string → binary → Uint8Array → ArrayBuffer
-      const binaryStr = atob(audioContent);
+      const binaryStr = atob(data.audioContent || "");
       const bytes = new Uint8Array(binaryStr.length);
       for (let i = 0; i < binaryStr.length; i++) {
         bytes[i] = binaryStr.charCodeAt(i);
       }
-      const arrayBuffer = bytes.buffer;
-
-      // Step 4: Create a new AudioContext and decode the MP3 ArrayBuffer
       const ctx = new AudioContext();
       audioRef.current = ctx;
-
-      // Step 5: Play the decoded audio buffer through the Web Audio API
-      ctx.decodeAudioData(arrayBuffer, (decodedBuffer) => {
+      ctx.decodeAudioData(bytes.buffer, (decodedBuffer) => {
         const source = ctx.createBufferSource();
         source.buffer = decodedBuffer;
         source.connect(ctx.destination);
         sourceRef.current = source;
-        source.onended = () => setTtsState("idle"); // auto-reset when audio ends
+        source.onended = () => setTtsState("idle");
         source.start();
         setTtsState("playing");
       });
     } catch {
-      // Any failure (network, decoding, playback) silently resets to idle
-      setTtsState("idle");
+      playBrowserTTS();
     }
   };
 
@@ -206,7 +206,18 @@ export default function ClauseCard({ clause, isPlainEnglish = false }) {
           SECTION 2 — Original Clause Text
           ================================================================ */}
       <div role="region" aria-label="Original clause text" className="px-6 py-4 border-b border-[#22222E]">
-        <SectionLabel>Original Clause</SectionLabel>
+        <div className="flex items-center justify-between mb-2">
+          <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#9A9490]">Original Clause</span>
+          {onLocate && (
+            <button
+              type="button"
+              onClick={() => onLocate(originalText)}
+              className="text-[11px] text-[#C8A97E] hover:underline"
+            >
+              View in Contract
+            </button>
+          )}
+        </div>
         <div className="border-l-2 border-[#C8A97E]/40 bg-[#0A0A0F]/60 rounded-r-lg px-4 py-3">
           <p className="text-sm italic text-[#9A9490] leading-relaxed" style={{ fontFamily: "var(--font-legal)" }}>
             {originalText}
