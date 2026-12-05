@@ -14,10 +14,11 @@ description: Reviews contracts and legal agreements for risky or one-sided claus
 - Non-contract documents (policies, essays).
 
 ## How to run
-Prefer the MCP tool if available (`analyze_contract` / `analyze_contract_file`). Otherwise use the CLI:
+Prefer the MCP tool if available (`analyze_contract` / `analyze_contract_file` / `diff_contracts`). Otherwise use the CLI:
 
 ```
-python scripts/analyze.py <file.pdf|file.docx|file.txt|-> [--format md|json]
+python scripts/analyze.py <file.pdf|file.docx|file.txt|-> [--format md|json] [--playbook standard|rules.yaml]
+lexguard diff <old_file> <new_file> [--format md|json] [--playbook standard]
 ```
 Requires `GROQ_API_KEY` in the environment and `pip install lexguard-core[pdf,docx,groq]`.
 Exit codes: 0 low/medium, 1 high, 2 critical, 10 engine error, 11 file not found.

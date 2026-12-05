@@ -23,22 +23,49 @@ def _provider():
     return GroqProvider()
 
 
-def analyze_contract_text(text: str, min_confidence: float = 0.0, provider=None) -> dict:
+def analyze_contract_text(
+    text: str, min_confidence: float = 0.0, playbook: str | None = None, provider=None
+) -> dict:
     """Pure implementation behind the `analyze_contract` tool."""
     try:
-        result = analyze(text, provider or _provider(), min_confidence=min_confidence)
+        pb = None
+        if playbook:
+            from .playbook import load_playbook
+
+            pb = load_playbook(playbook)
+        result = analyze(text, provider or _provider(), min_confidence=min_confidence, playbook=pb)
         return result.model_dump(mode="json")
+    except FileNotFoundError as e:
+        return {"error": {"code": "file_not_found", "message": str(e)}}
     except LexGuardError as e:
         return {"error": e.to_dict()}
 
 
-def analyze_contract_file(path: str, min_confidence: float = 0.0, provider=None) -> dict:
+def analyze_contract_file(
+    path: str, min_confidence: float = 0.0, playbook: str | None = None, provider=None
+) -> dict:
     """Pure implementation behind the `analyze_contract_file` tool."""
     p = Path(path).expanduser()
     if not p.is_file():
         return {"error": {"code": "file_not_found", "message": str(p)}}
     try:
-        return analyze_contract_text(extract_text(p), min_confidence, provider)
+        return analyze_contract_text(extract_text(p), min_confidence, playbook, provider)
+    except LexGuardError as e:
+        return {"error": e.to_dict()}
+
+
+def diff_contract_texts(
+    old_text: str, new_text: str, playbook: str | None = None, provider=None
+) -> dict:
+    """Pure implementation behind the `diff_contracts` tool."""
+    try:
+        from .diff import diff_contracts
+        from .playbook import load_playbook
+
+        pb = load_playbook(playbook) if playbook else None
+        return diff_contracts(old_text, new_text, provider or _provider(), playbook=pb).model_dump(mode="json")
+    except FileNotFoundError as e:
+        return {"error": {"code": "file_not_found", "message": str(e)}}
     except LexGuardError as e:
         return {"error": e.to_dict()}
 
@@ -60,18 +87,23 @@ def build_server():  # pragma: no cover - thin wiring, needs `mcp` installed
     mcp = FastMCP("lexguard")
 
     @mcp.tool(name="analyze_contract")
-    def _tool_text(text: str, min_confidence: float = 0.0) -> dict:
+    def _tool_text(text: str, min_confidence: float = 0.0, playbook: str | None = None) -> dict:
         """Analyse contract text for risky clauses from the signer's perspective.
 
-        Returns structured JSON (lexguard.analysis/1.0): overall risk, clauses with verbatim
-        quotes, plain-English explanations and suggested redlines. Not legal advice.
+        Optional `playbook` accepts a preset name (e.g. 'standard') or YAML/JSON file path.
+        Returns structured JSON (lexguard.analysis/1.0). Not legal advice.
         """
-        return analyze_contract_text(text, min_confidence)
+        return analyze_contract_text(text, min_confidence, playbook)
 
     @mcp.tool(name="analyze_contract_file")
-    def _tool_file(path: str, min_confidence: float = 0.0) -> dict:
+    def _tool_file(path: str, min_confidence: float = 0.0, playbook: str | None = None) -> dict:
         """Analyse a local contract file (.txt, .pdf, .docx) and return the same JSON."""
-        return analyze_contract_file(path, min_confidence)
+        return analyze_contract_file(path, min_confidence, playbook)
+
+    @mcp.tool(name="diff_contracts")
+    def _tool_diff(old_text: str, new_text: str, playbook: str | None = None) -> dict:
+        """Compare two contract drafts and return added risks, removed clauses, and score delta."""
+        return diff_contract_texts(old_text, new_text, playbook)
 
     @mcp.resource("lexguard://schema")
     def schema() -> dict:
