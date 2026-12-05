@@ -1,0 +1,481 @@
+{
+  "$defs": {
+    "Clause": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^clause_\\d{2,}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "category": {
+          "$ref": "#/$defs/ClauseCategory"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "quote": {
+          "description": "VERBATIM text from the contract",
+          "minLength": 10,
+          "title": "Quote",
+          "type": "string"
+        },
+        "span": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Span"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "quote_verified": {
+          "default": false,
+          "title": "Quote Verified",
+          "type": "boolean"
+        },
+        "legal_explanation": {
+          "title": "Legal Explanation",
+          "type": "string"
+        },
+        "plain_english": {
+          "title": "Plain English",
+          "type": "string"
+        },
+        "is_industry_standard": {
+          "title": "Is Industry Standard",
+          "type": "boolean"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "courtroom": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CourtroomView"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "consequences": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Consequence"
+          },
+          "title": "Consequences",
+          "type": "array"
+        },
+        "redline": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Redline"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "category",
+        "severity",
+        "quote",
+        "legal_explanation",
+        "plain_english",
+        "is_industry_standard",
+        "confidence"
+      ],
+      "title": "Clause",
+      "type": "object"
+    },
+    "ClauseCategory": {
+      "enum": [
+        "termination",
+        "auto_renewal",
+        "liability_cap",
+        "indemnity",
+        "ip_assignment",
+        "confidentiality",
+        "non_compete",
+        "non_solicit",
+        "non_disparagement",
+        "arbitration",
+        "class_action_waiver",
+        "governing_law",
+        "data_privacy",
+        "monitoring_surveillance",
+        "payment_terms",
+        "penalties_liquidated_damages",
+        "unilateral_amendment",
+        "exclusivity",
+        "warranty_disclaimer",
+        "assignment_of_contract",
+        "force_majeure",
+        "dispute_venue",
+        "compensation_benefits",
+        "scope_duties",
+        "other"
+      ],
+      "title": "ClauseCategory",
+      "type": "string"
+    },
+    "Consequence": {
+      "additionalProperties": false,
+      "properties": {
+        "scenario": {
+          "title": "Scenario",
+          "type": "string"
+        },
+        "outcome": {
+          "title": "Outcome",
+          "type": "string"
+        }
+      },
+      "required": [
+        "scenario",
+        "outcome"
+      ],
+      "title": "Consequence",
+      "type": "object"
+    },
+    "CourtroomView": {
+      "additionalProperties": false,
+      "properties": {
+        "prosecution": {
+          "title": "Prosecution",
+          "type": "string"
+        },
+        "defense": {
+          "title": "Defense",
+          "type": "string"
+        },
+        "verdict": {
+          "title": "Verdict",
+          "type": "string"
+        }
+      },
+      "required": [
+        "prosecution",
+        "defense",
+        "verdict"
+      ],
+      "title": "CourtroomView",
+      "type": "object"
+    },
+    "LegalSource": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "uri": {
+          "pattern": "^https?://",
+          "title": "Uri",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "uri"
+      ],
+      "title": "LegalSource",
+      "type": "object"
+    },
+    "Meta": {
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "prompt_version": {
+          "title": "Prompt Version",
+          "type": "string"
+        },
+        "engine_version": {
+          "title": "Engine Version",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "model",
+        "prompt_version",
+        "engine_version"
+      ],
+      "title": "Meta",
+      "type": "object"
+    },
+    "Parties": {
+      "additionalProperties": false,
+      "properties": {
+        "signer": {
+          "title": "Signer",
+          "type": "string"
+        },
+        "counterparty": {
+          "title": "Counterparty",
+          "type": "string"
+        }
+      },
+      "required": [
+        "signer",
+        "counterparty"
+      ],
+      "title": "Parties",
+      "type": "object"
+    },
+    "Redline": {
+      "additionalProperties": false,
+      "properties": {
+        "original": {
+          "title": "Original",
+          "type": "string"
+        },
+        "suggested": {
+          "title": "Suggested",
+          "type": "string"
+        },
+        "reasoning": {
+          "title": "Reasoning",
+          "type": "string"
+        }
+      },
+      "required": [
+        "original",
+        "suggested",
+        "reasoning"
+      ],
+      "title": "Redline",
+      "type": "object"
+    },
+    "Severity": {
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "Span": {
+      "additionalProperties": false,
+      "description": "Character offsets of a quote in the normalised source text.",
+      "properties": {
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "title": "Span",
+      "type": "object"
+    },
+    "Summary": {
+      "additionalProperties": false,
+      "properties": {
+        "legal": {
+          "title": "Legal",
+          "type": "string"
+        },
+        "plain_english": {
+          "title": "Plain English",
+          "type": "string"
+        }
+      },
+      "required": [
+        "legal",
+        "plain_english"
+      ],
+      "title": "Summary",
+      "type": "object"
+    },
+    "Vitals": {
+      "additionalProperties": false,
+      "properties": {
+        "financial_risk": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Financial Risk",
+          "type": "integer"
+        },
+        "privacy_exposure": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Privacy Exposure",
+          "type": "integer"
+        },
+        "power_balance": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Power Balance",
+          "type": "integer"
+        },
+        "exit_freedom": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Exit Freedom",
+          "type": "integer"
+        },
+        "ip_ownership_risk": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Ip Ownership Risk",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "financial_risk",
+        "privacy_exposure",
+        "power_balance",
+        "exit_freedom",
+        "ip_ownership_risk"
+      ],
+      "title": "Vitals",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "lexguard.analysis/1.0",
+      "default": "lexguard.analysis/1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "contract_type": {
+      "title": "Contract Type",
+      "type": "string"
+    },
+    "parties": {
+      "$ref": "#/$defs/Parties"
+    },
+    "jurisdiction": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Jurisdiction"
+    },
+    "language": {
+      "default": "en",
+      "title": "Language",
+      "type": "string"
+    },
+    "overall_score": {
+      "description": "0-100, higher = safer",
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Overall Score",
+      "type": "integer"
+    },
+    "risk_level": {
+      "$ref": "#/$defs/Severity"
+    },
+    "vitals": {
+      "$ref": "#/$defs/Vitals"
+    },
+    "summary": {
+      "$ref": "#/$defs/Summary"
+    },
+    "clauses": {
+      "items": {
+        "$ref": "#/$defs/Clause"
+      },
+      "title": "Clauses",
+      "type": "array"
+    },
+    "missing_protections": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Protections",
+      "type": "array"
+    },
+    "legal_sources": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/LegalSource"
+      },
+      "title": "Legal Sources",
+      "type": "array"
+    },
+    "warnings": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    },
+    "disclaimer": {
+      "default": "LexGuard provides automated analysis for information only. It is not legal advice and does not create a lawyer-client relationship. Consult a qualified lawyer before signing.",
+      "title": "Disclaimer",
+      "type": "string"
+    },
+    "meta": {
+      "$ref": "#/$defs/Meta"
+    }
+  },
+  "required": [
+    "contract_type",
+    "parties",
+    "overall_score",
+    "risk_level",
+    "vitals",
+    "summary",
+    "clauses",
+    "meta"
+  ],
+  "title": "Analysis",
+  "type": "object"
+}
