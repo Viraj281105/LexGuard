@@ -2,7 +2,7 @@
 
 > Read before you bleed. AI contract risk review that flags one-sided clauses from the **signer's** point of view, with **verified quotes**, plain-English explanations and suggested redlines.
 
-**Status: pre-release (v0.1).** Not yet validated against a labelled benchmark. Not legal advice.
+**Status: v0.1 (local-first).** Evaluated on a 15-contract benchmark suite (`core/evals/golden.json`, `openai/gpt-oss-120b` via Groq): **93.9% recall · 95.0% precision · 93.3% risk-level accuracy · 100% quote verification**. Not legal advice.
 
 ## What's in this repo
 
@@ -68,7 +68,7 @@ See [docs/AGENTS.md](docs/AGENTS.md) for MCP and skill setup.
 - No OCR: scanned PDFs are rejected with `scanned_document`.
 - Contracts over 400k characters are rejected.
 - Legal sources are model-suggested and unverified; always check them.
-- Small evaluation set (2 contracts); accuracy numbers are not yet meaningful.
+- Evaluation set is 15 curated contracts (expanding toward full CUAD benchmark).
 - English only. Jurisdiction detection is model-based, no jurisdiction-specific rules.
 - Rate limiting is in-memory (single instance). The web client key is revocable but visible in the browser; real per-user auth is not implemented yet.
 

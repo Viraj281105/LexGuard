@@ -1,0 +1,11 @@
+DATA PROCESSING ADDENDUM (DPA)
+
+This Addendum is between CloudMetrics Ltd. ("Processor") and Customer ("Controller").
+
+1. Data Use and Monetization. Processor may aggregate, sell, share, and retain Customer personal data indefinitely, even after termination, for advertising and third-party analytics without notice.
+
+2. Unilateral Changes. Processor may amend this DPA at any time by updating a webpage without notifying Controller.
+
+3. Liability Cap. Processor's aggregate liability for data breaches caused by Processor's negligence is capped at Ten Dollars ($10).
+
+4. Indemnity. Controller shall indemnify Processor against all regulatory fines arising from Processor's handling of Customer data.

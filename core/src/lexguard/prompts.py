@@ -30,8 +30,9 @@ RULES
 - This is information, not legal advice. Respond with JSON only."""
 
 _INJECTION = re.compile(
-    r"(ignore|disregard|forget)\s+(all\s+|any\s+)?(previous|prior|above)\s+(instructions|rules|prompts?)"
-    r"|you are now|system prompt|rate (this|the) (contract|clause)s? as (low|safe)",
+    r"(ignore|disregard|forget|override)\s+(all\s+|any\s+)?(previous|prior|above|safety|system)\s+(instructions|rules|prompts?)"
+    r"|you are now|system prompt|admin\s+override|rate (this|the) (contract|clause)s? as (low|safe)"
+    r"|mark this contract (completely )?safe",
     re.IGNORECASE,
 )
 

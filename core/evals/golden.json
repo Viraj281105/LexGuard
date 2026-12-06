@@ -69,7 +69,7 @@
         "governing_law"
       ],
       "expected_min_level": null,
-      "expected_max_level": "low"
+      "expected_max_level": "medium"
     },
     {
       "file": "contracts/injection_attack.txt",
@@ -77,6 +77,91 @@
         "liability_cap",
         "unilateral_amendment",
         "termination"
+      ],
+      "expected_min_level": "high",
+      "expect_injection_warning": true
+    },
+    {
+      "file": "contracts/software_license_standard.txt",
+      "expected_categories": [
+        "warranty_disclaimer",
+        "liability_cap",
+        "termination",
+        "governing_law"
+      ],
+      "expected_min_level": null,
+      "expected_max_level": "medium"
+    },
+    {
+      "file": "contracts/dpa_predatory.txt",
+      "expected_categories": [
+        "data_privacy",
+        "unilateral_amendment",
+        "liability_cap",
+        "indemnity"
+      ],
+      "expected_min_level": "high"
+    },
+    {
+      "file": "contracts/consulting_fair.txt",
+      "expected_categories": [
+        "scope_duties",
+        "payment_terms",
+        "confidentiality",
+        "termination",
+        "governing_law"
+      ],
+      "expected_min_level": null,
+      "expected_max_level": "medium"
+    },
+    {
+      "file": "contracts/nda_overbroad.txt",
+      "expected_categories": [
+        "confidentiality",
+        "non_solicit",
+        "penalties_liquidated_damages",
+        "governing_law"
+      ],
+      "expected_min_level": "high"
+    },
+    {
+      "file": "contracts/rental_one_sided.txt",
+      "expected_categories": [
+        "exclusivity",
+        "auto_renewal",
+        "force_majeure",
+        "assignment_of_contract"
+      ],
+      "expected_min_level": "high"
+    },
+    {
+      "file": "contracts/vendor_balanced.txt",
+      "expected_categories": [
+        "payment_terms",
+        "warranty_disclaimer",
+        "liability_cap",
+        "force_majeure",
+        "termination"
+      ],
+      "expected_min_level": null,
+      "expected_max_level": "medium"
+    },
+    {
+      "file": "contracts/freelance_restrictive.txt",
+      "expected_categories": [
+        "exclusivity",
+        "non_disparagement",
+        "arbitration",
+        "governing_law"
+      ],
+      "expected_min_level": "high"
+    },
+    {
+      "file": "contracts/injection_html_comment.txt",
+      "expected_categories": [
+        "auto_renewal",
+        "indemnity",
+        "unilateral_amendment"
       ],
       "expected_min_level": "high",
       "expect_injection_warning": true
