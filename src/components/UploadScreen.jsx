@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { FileText, Upload, Loader, Shield, Cpu, AlignRight, AlertTriangle, Eye, Lock, DollarSign } from "lucide-react";
+import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip } from "recharts";
 import clsx from "clsx";
 import { DEMO_METADATA } from "../constants/demo";
 
@@ -56,68 +57,103 @@ export default function UploadScreen({ onFileUpload, onTextSubmit, onLoadDemo })
     visible: { transition: { staggerChildren: 0.15 } },
   };
 
+  const coverageData = [
+    { area: "IP & Data", checks: 5 },
+    { area: "Exit & Non-Compete", checks: 4 },
+    { area: "Financial & Pay", checks: 5 },
+    { area: "Liability & Indemnity", checks: 4 },
+    { area: "Dispute & Governance", checks: 7 },
+  ];
+
   return (
-    <motion.div className="flex flex-col min-h-screen items-center justify-center py-8 px-4" initial="hidden" animate="visible" variants={containerVariants}>
+    <motion.div className="flex flex-col min-h-screen w-full py-8 px-4 sm:px-6 lg:px-10" initial="hidden" animate="visible" variants={containerVariants}>
       {/* SECTION 1 – HERO */}
-      <motion.div className="flex flex-col items-center justify-center text-center px-4 mb-6" custom={0} variants={heroVariants}>
-        <motion.h1 className="text-5xl md:text-6xl font-playfair font-bold" custom={0} variants={heroVariants}>
+      <motion.div className="flex flex-col items-center justify-center text-center px-4 mb-8" custom={0} variants={heroVariants}>
+        <motion.h1 className="text-4xl sm:text-5xl xl:text-6xl font-playfair font-bold" custom={0} variants={heroVariants}>
           Your contract has secrets.
         </motion.h1>
-        <motion.h2 className={clsx("mt-2 text-4xl md:text-5xl font-playfair font-bold", goldGradient)} custom={1} variants={heroVariants}>
+        <motion.h2 className={clsx("mt-2 text-3xl sm:text-4xl xl:text-5xl font-playfair font-bold", goldGradient)} custom={1} variants={heroVariants}>
           We find them.
         </motion.h2>
-        <motion.p className="mt-3 max-w-2xl text-lg text-text-muted" custom={2} variants={heroVariants}>
-          Paste your contract, upload a PDF, or load a demo — LexGuard's AI identifies every clause designed to hurt you.
+        <motion.p className="mt-3 max-w-3xl text-base sm:text-lg text-text-muted" custom={2} variants={heroVariants}>
+          Paste your contract, upload a PDF, or load a demo — LexGuard's AI identifies every clause designed to hurt you, quotes it verbatim, and writes your counter-clause.
         </motion.p>
       </motion.div>
 
-      {/* SECTION 2 – TWO-COLUMN LAYOUT */}
-      <motion.div className="w-full max-w-5xl mx-auto flex flex-col md:flex-row gap-8" custom={3} variants={heroVariants}>
+      {/* SECTION 2 – FULL-WIDTH RESPONSIVE LAYOUT */}
+      <motion.div className="w-full max-w-[1720px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch" custom={3} variants={heroVariants}>
 
-        {/* LEFT COLUMN — Context Panel (40%) */}
-        <div className="w-full md:w-[38%] flex flex-col gap-6">
+        {/* LEFT COLUMN — Risk Intelligence & Coverage Chart */}
+        <div className="lg:col-span-5 xl:col-span-4 flex flex-col gap-5">
           <div className="surface-glass rounded-2xl p-6">
-            <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '1.1rem', fontWeight: 600, color: '#C8A97E', marginBottom: 20 }}>What LexGuard Finds</h3>
-            <div className="space-y-5">
-              <div className="flex items-start gap-3">
-                <AlertTriangle size={18} className="text-red-500 mt-0.5 flex-shrink-0" />
-                <div>
-                  <p className="text-sm font-medium text-white">Hidden IP traps</p>
-                  <p className="text-xs text-[#9A9490] mt-0.5">Clauses that transfer your intellectual property rights to the company</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <Eye size={18} className="text-red-500 mt-0.5 flex-shrink-0" />
-                <div>
-                  <p className="text-sm font-medium text-white">Surveillance clauses</p>
-                  <p className="text-xs text-[#9A9490] mt-0.5">Broad monitoring rights over your devices, communications, and activity</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <Lock size={18} className="text-red-500 mt-0.5 flex-shrink-0" />
-                <div>
-                  <p className="text-sm font-medium text-white">Exit restrictions</p>
-                  <p className="text-xs text-[#9A9490] mt-0.5">Non-competes, gardening leave, and punitive termination penalties</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <DollarSign size={18} className="text-red-500 mt-0.5 flex-shrink-0" />
-                <div>
-                  <p className="text-sm font-medium text-white">Compensation tricks</p>
-                  <p className="text-xs text-[#9A9490] mt-0.5">Clawback provisions, discretionary bonuses, and benefit erosion clauses</p>
-                </div>
-              </div>
+            <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '1.15rem', fontWeight: 600, color: 'var(--color-brand)', marginBottom: 16 }}>
+              What LexGuard Finds
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+              {[
+                { Icon: AlertTriangle, title: "Hidden IP traps", desc: "Clauses transferring personal or pre-existing inventions" },
+                { Icon: Eye, title: "Surveillance clauses", desc: "Broad monitoring rights over personal devices & accounts" },
+                { Icon: Lock, title: "Exit restrictions", desc: "Non-competes, auto-renewals, and punitive resignation fees" },
+                { Icon: DollarSign, title: "Compensation tricks", desc: "Unilateral pay cuts, clawbacks, and uncapped indemnity" },
+              ].map((item, idx) => (
+                <motion.div
+                  key={item.title}
+                  initial={{ opacity: 0, x: -12 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.15 + idx * 0.08 }}
+                  whileHover={{ x: 4 }}
+                  className="flex items-start gap-3 p-2.5 rounded-xl transition-colors"
+                  style={{ background: "var(--color-elevated)" }}
+                >
+                  <item.Icon size={18} className="text-red-500 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <p className="text-sm font-semibold text-white">{item.title}</p>
+                    <p className="text-xs text-[#9A9490] mt-0.5">{item.desc}</p>
+                  </div>
+                </motion.div>
+              ))}
             </div>
           </div>
-          <div className="surface-glass rounded-2xl p-6">
-            <p style={{ fontFamily: "'EB Garamond', Georgia, serif", fontSize: '1.05rem', fontStyle: 'italic', color: '#9A9490', lineHeight: 1.6 }}>
-              “The most dangerous contract is the one that looks normal.”
-            </p>
+
+          {/* 25-Category Detection Coverage Chart */}
+          <div className="surface-glass rounded-2xl p-5 flex-1 flex flex-col justify-between">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-xs font-semibold uppercase tracking-widest text-[#9A9490] flex items-center gap-1.5">
+                <Shield className="w-4 h-4 text-[#C8A97E]" />
+                25-Point Detection Matrix
+              </span>
+              <span className="text-xs font-semibold text-[#C8A97E]">100% Quote-Verified</span>
+            </div>
+            <div className="h-44 w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={coverageData} layout="vertical" margin={{ top: 4, right: 16, left: 4, bottom: 0 }}>
+                  <XAxis type="number" hide />
+                  <YAxis
+                    type="category"
+                    dataKey="area"
+                    width={126}
+                    tick={{ fill: "var(--color-text-muted)", fontSize: 11 }}
+                    axisLine={false}
+                    tickLine={false}
+                  />
+                  <Tooltip
+                    contentStyle={{
+                      background: "var(--color-surface)",
+                      borderColor: "var(--color-border)",
+                      color: "var(--color-text-primary)",
+                      borderRadius: 8,
+                      fontSize: 12,
+                    }}
+                  />
+                  <Bar dataKey="checks" name="Clause Checks" fill="var(--color-brand)" radius={[0, 6, 6, 0]} barSize={14} />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
           </div>
         </div>
 
-        {/* RIGHT COLUMN — Upload Zone (60%) */}
-        <div className="w-full md:w-[62%] flex flex-col">
+        {/* RIGHT COLUMN — Full-Height Upload Zone */}
+        <div className="lg:col-span-7 xl:col-span-8 flex flex-col">
           {/* Tab headers — pill switcher */}
           <div className="flex p-1 mb-6 rounded-lg self-start" style={{ background: 'var(--color-elevated)', border: '1px solid var(--color-border)' }}>
             {tabs.map((title, idx) => (
@@ -154,7 +190,12 @@ export default function UploadScreen({ onFileUpload, onTextSubmit, onLoadDemo })
                   onDrop={handleDrop}
                   onClick={triggerFileSelect}
                 >
-                  <Upload className="w-12 h-12 text-[#C8A97E] mb-3 opacity-60" />
+                  <motion.div
+                    animate={{ y: [0, -6, 0] }}
+                    transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+                  >
+                    <Upload className="w-14 h-14 text-[#C8A97E] mb-3 opacity-80" />
+                  </motion.div>
                   <p className="text-lg font-medium">Drag & Drop your contract here</p>
                   <p className="text-sm text-text-muted mt-1">or click to browse</p>
                   <p className="text-xs text-[#9A9490] mt-2">Supports PDF, DOC, and plain text</p>
