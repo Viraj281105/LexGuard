@@ -1,5 +1,6 @@
 /** Main analysis dashboard: full-width master-detail layout with clause inspector & vitals. */
 import React, { useEffect, useRef, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   FileText,
   ArrowLeft,
@@ -13,9 +14,10 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
+  BarChart3,
 } from "lucide-react";
 import clsx from "clsx";
-import VitalsPanel from "./VitalsPanel";
+import AnalyticsDeck from "./AnalyticsDeck";
 import ClauseCard from "./ClauseCard";
 import { toMarkdownReport } from "../lib/report";
 
@@ -38,6 +40,7 @@ export default function DashboardScreen({
 }) {
   const [activeFilter, setActiveFilter] = useState("All");
   const [selectedId, setSelectedId] = useState(null);
+  const [showCharts, setShowCharts] = useState(true);
   const [showContract, setShowContract] = useState(false);
   const [highlightQuote, setHighlightQuote] = useState("");
   const markRef = useRef(null);
@@ -120,7 +123,7 @@ export default function DashboardScreen({
       : lowCount;
 
   return (
-    <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-10 pb-10">
+    <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 pb-10">
       {/* COMMAND BAR */}
       <div className="flex flex-wrap items-center justify-between gap-4 mb-5 pb-4 border-b border-[#22222E]">
         <div className="flex flex-wrap items-center gap-4">
@@ -148,6 +151,13 @@ export default function DashboardScreen({
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
+          <button
+            onClick={() => setShowCharts((v) => !v)}
+            className="flex items-center gap-2 text-sm px-3.5 py-1.5 rounded-lg border border-[#22222E] text-[#C4C0BA] hover:text-white hover:border-[#C8A97E]/50 transition-colors"
+          >
+            <BarChart3 className="w-4 h-4" />
+            {showCharts ? "Hide Charts" : "Show Charts"}
+          </button>
           {rawText && (
             <button
               onClick={() => setShowContract((v) => !v)}
@@ -229,10 +239,33 @@ export default function DashboardScreen({
         </div>
       )}
 
+      {/* ANALYTICS VISUALIZATION DECK */}
+      <AnimatePresence>
+        {showCharts && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            <AnalyticsDeck
+              vitals={vitals}
+              overallScore={overallScore}
+              riskLevel={riskLevel}
+              clauses={clauses}
+              onSelectSeverity={(sev) => {
+                setActiveFilter(sev);
+                setSelectedId(null);
+              }}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* FULL-WIDTH MASTER-DETAIL WORKSPACE */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* LEFT COLUMN: Clause Selector + Executive Summary + Vitals */}
-        <div className="lg:col-span-5 xl:col-span-4 space-y-5">
+        <div className="lg:col-span-4 xl:col-span-3 space-y-5">
           {/* FILTER BAR + CLAUSE LIST */}
           <div className="surface-glass rounded-2xl p-4">
             <div className="flex flex-wrap items-center gap-1.5 pb-3 mb-3 border-b border-[#22222E]">
@@ -344,10 +377,8 @@ export default function DashboardScreen({
           )}
         </div>
 
-        {/* RIGHT COLUMN: Vitals + Active Clause Inspector */}
-        <div className="lg:col-span-7 xl:col-span-8 space-y-5">
-          <VitalsPanel vitals={vitals} overallScore={overallScore} riskLevel={riskLevel} />
-
+        {/* RIGHT COLUMN: Active Clause Inspector */}
+        <div className="lg:col-span-8 xl:col-span-9 space-y-5">
           {activeClause && (
             <div>
               <div className="flex items-center justify-between mb-3">
@@ -373,11 +404,21 @@ export default function DashboardScreen({
                   </button>
                 </div>
               </div>
-              <ClauseCard
-                clause={activeClause}
-                isPlainEnglish={isPlainEnglish}
-                onLocate={rawText ? handleLocate : undefined}
-              />
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeClause.id}
+                  initial={{ opacity: 0, x: 16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -16 }}
+                  transition={{ duration: 0.22, ease: "easeOut" }}
+                >
+                  <ClauseCard
+                    clause={activeClause}
+                    isPlainEnglish={isPlainEnglish}
+                    onLocate={rawText ? handleLocate : undefined}
+                  />
+                </motion.div>
+              </AnimatePresence>
             </div>
           )}
         </div>
