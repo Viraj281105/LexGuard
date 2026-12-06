@@ -1,5 +1,5 @@
 import React, { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useScroll, useSpring } from "framer-motion";
 import {
   RadarChart,
   PolarGrid,
@@ -10,6 +10,7 @@ import {
   Legend,
 } from "recharts";
 import { Moon, Scale, Sun, FileText } from "lucide-react";
+import AgentShowcase from "./AgentShowcase";
 
 // ---------------------------------------------------------------------------
 // Reusable animated counter component — counts up when in view
@@ -174,10 +175,25 @@ function GoldButton({ children, onClick, floating = false }) {
  * @returns {React.ReactElement}
  */
 export default function LandingPage({ onEnter, theme = "dark", onToggleTheme }) {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 160, damping: 24 });
+
   return (
     <div className="landing-root" style={{ position: 'relative', zIndex: 1 }}>
       {/* ── Fixed Navbar ── */}
       <nav style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100, height: 56, background: 'var(--color-base)', borderBottom: '1px solid var(--color-border)' }}>
+        <motion.div
+          style={{
+            scaleX,
+            transformOrigin: '0%',
+            position: 'absolute',
+            bottom: 0,
+            left: 0,
+            right: 0,
+            height: 2,
+            background: 'var(--color-brand)',
+          }}
+        />
         <div style={{ maxWidth: 1200, margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 24px', height: '100%' }}>
           <div style={{ display: 'flex', alignItems: 'center' }}>
             <Scale size={20} strokeWidth={1.8} style={{ color: 'var(--color-brand)', flexShrink: 0 }} />
@@ -529,6 +545,11 @@ export default function LandingPage({ onEnter, theme = "dark", onToggleTheme }) 
           </p>
         </motion.div>
       </section>
+
+      {/* ═══════════════════════════════════════════════════════════════════
+          SECTION 4.5 — ARCHITECTURE, BENCHMARKS, REDLINE PREVIEW & SKILL HUB
+          ═══════════════════════════════════════════════════════════════════ */}
+      <AgentShowcase />
 
       {/* ═══════════════════════════════════════════════════════════════════
           SECTION 5 — FINAL CTA
