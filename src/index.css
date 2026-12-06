@@ -459,8 +459,8 @@
 
 /* ── Section (shared) ── */
 .landing-section {
-  padding: 100px 24px 120px;
-  max-width: 1100px;
+  padding: 88px 32px 104px;
+  max-width: 1520px;
   margin: 0 auto;
 }
 
@@ -560,7 +560,7 @@
 
 /* ── Radar Chart Wrapper ── */
 .landing-radar-wrap {
-  max-width: 680px;
+  max-width: 960px;
   margin: 0 auto;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
