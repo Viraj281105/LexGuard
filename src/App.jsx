@@ -99,7 +99,7 @@ const App = () => {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
           transition={{ duration: 0.4 }}
-          className={isLanding ? "" : "pt-14 flex items-center justify-center"}
+          className={isLanding ? "" : "pt-16 w-full min-h-screen"}
         >
           {renderScreen()}
 

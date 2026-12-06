@@ -16,7 +16,10 @@ Q2 = "The Company may unilaterally modify compensation at any time without conse
 def clause(i, quote, cat="non_compete", sev="critical"):
     return {"id": f"clause_{i:02d}", "title": "t", "category": cat, "severity": sev,
             "quote": quote, "legal_explanation": "e", "plain_english": "p",
-            "is_industry_standard": False, "confidence": 0.9}
+            "is_industry_standard": False, "confidence": 0.9,
+            "courtroom": {"prosecution": "p", "defense": "d", "verdict": "v"},
+            "consequences": [{"scenario": "s", "outcome": "o"}],
+            "redline": {"original": quote, "suggested": "fair", "reasoning": "r"}}
 
 
 def output(clauses, score=20):

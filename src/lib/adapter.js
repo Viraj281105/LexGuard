@@ -39,7 +39,11 @@ function mapClause(c) {
     isIndustryStandard: !!c.is_industry_standard,
     confidence: c.confidence,
     courtroom: c.courtroom || { prosecution: '', defense: '', verdict: '' },
-    consequences: c.consequences || [],
+    consequences: (c.consequences || []).map((con) => ({
+      scenario: con.scenario,
+      outcome: con.outcome,
+      severity: con.severity || c.severity,
+    })),
     negotiationPunch: c.redline
       ? { original: c.redline.original, suggested: c.redline.suggested, reasoning: c.redline.reasoning }
       : { original: c.quote, suggested: '', reasoning: '' },

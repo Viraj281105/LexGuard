@@ -178,7 +178,7 @@ export default function ClauseCard({ clause, isPlainEnglish = false, onLocate })
           ================================================================ */}
       <div className="px-6 pt-5 pb-4 border-b border-[#22222E]">
         <div className="flex items-start justify-between gap-4">
-          <h3 className="font-serif text-lg text-white font-medium leading-snug">
+          <h3 className="text-xl text-white font-semibold leading-snug">
             {title}
           </h3>
           <span className={clsx("flex-shrink-0 mt-0.5", badgeClass(severity))}>
@@ -187,15 +187,15 @@ export default function ClauseCard({ clause, isPlainEnglish = false, onLocate })
         </div>
 
         <div className="flex items-center gap-2 mt-2.5">
-          <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-[#22222E] text-[#9A9490] font-medium">
+          <span className="text-xs px-3 py-1 rounded-full bg-[#22222E] text-[#D2CEC8] font-medium">
             {category}
           </span>
           {isIndustryStandard ? (
-            <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-[#00C851]/10 text-[#00C851] font-medium">
+            <span className="text-xs px-3 py-1 rounded-full bg-[#00C851]/10 text-[#00C851] font-medium">
               Industry Standard
             </span>
           ) : (
-            <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-[#FF3B3B]/10 text-[#FF3B3B] font-medium">
+            <span className="text-xs px-3 py-1 rounded-full bg-[#FF3B3B]/10 text-[#FF3B3B] font-medium">
               Non-Standard
             </span>
           )}
@@ -207,19 +207,19 @@ export default function ClauseCard({ clause, isPlainEnglish = false, onLocate })
           ================================================================ */}
       <div role="region" aria-label="Original clause text" className="px-6 py-4 border-b border-[#22222E]">
         <div className="flex items-center justify-between mb-2">
-          <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#9A9490]">Original Clause</span>
+          <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#9A9490]">Original Clause</span>
           {onLocate && (
             <button
               type="button"
               onClick={() => onLocate(originalText)}
-              className="text-[11px] text-[#C8A97E] hover:underline"
+              className="text-xs font-medium text-[#C8A97E] hover:underline"
             >
               View in Contract
             </button>
           )}
         </div>
-        <div className="border-l-2 border-[#C8A97E]/40 bg-[#0A0A0F]/60 rounded-r-lg px-4 py-3">
-          <p className="text-sm italic text-[#9A9490] leading-relaxed" style={{ fontFamily: "var(--font-legal)" }}>
+        <div className="border-l-2 border-[#C8A97E]/50 bg-[#0A0A0F]/60 rounded-r-lg px-4 py-3.5">
+          <p className="text-base text-[#F0EDE8] leading-relaxed">
             {originalText}
           </p>
         </div>
@@ -240,7 +240,7 @@ export default function ClauseCard({ clause, isPlainEnglish = false, onLocate })
             <SectionLabel>
               {isPlainEnglish ? "Plain English" : "Legal Analysis"}
             </SectionLabel>
-            <p className="text-sm text-white/90 leading-relaxed">
+            <p className="text-base text-white/95 leading-relaxed">
               {isPlainEnglish ? plainEnglish : legalExplanation}
             </p>
           </motion.div>
@@ -264,7 +264,7 @@ export default function ClauseCard({ clause, isPlainEnglish = false, onLocate })
                 aria-controls={`courtroom-tabpanel-${clause.id}`}
                 onClick={() => setCourtroomTab(tab.key)}
                 className={clsx(
-                  "flex-1 pb-2 text-xs font-semibold tracking-wide transition-colors",
+                  "flex-1 pb-2.5 text-sm font-semibold tracking-wide transition-colors",
                   courtroomTab === tab.key
                     ? "text-[#C8A97E] border-b-2 border-[#C8A97E]"
                     : "text-[#9A9490] hover:text-white"
@@ -285,11 +285,11 @@ export default function ClauseCard({ clause, isPlainEnglish = false, onLocate })
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.2 }}
-              className={clsx("rounded-lg px-4 py-3", TAB_TINT[courtroomTab])}
+              className={clsx("rounded-lg px-4 py-3.5", TAB_TINT[courtroomTab])}
             >
               {courtroomTab === "prosecution" ? (
                 <div className="relative">
-                  <p className="text-sm leading-relaxed text-white/85 pr-8">
+                  <p className="text-base leading-relaxed text-white/90 pr-8">
                     {courtroom.prosecution}
                   </p>
                   <button
@@ -310,7 +310,7 @@ export default function ClauseCard({ clause, isPlainEnglish = false, onLocate })
                   </button>
                 </div>
               ) : (
-                <p className="text-sm leading-relaxed text-white/85">
+                <p className="text-base leading-relaxed text-white/90">
                   {courtroom[courtroomTab]}
                 </p>
               )}
@@ -335,12 +335,12 @@ export default function ClauseCard({ clause, isPlainEnglish = false, onLocate })
                 className="bg-[#0A0A0F]/50 rounded-lg px-4 py-3"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <p className="text-sm text-white/90">{c.scenario}</p>
+                  <p className="text-base text-white/95">{c.scenario}</p>
                   <span className={clsx("flex-shrink-0 mt-0.5", badgeClass(c.severity))}>
                     {c.severity}
                   </span>
                 </div>
-                <p className="text-xs italic text-[#9A9490] mt-1.5 leading-relaxed">
+                <p className="text-sm text-[#C4C0BA] mt-2 leading-relaxed">
                   {c.outcome}
                 </p>
               </motion.div>
@@ -359,11 +359,11 @@ export default function ClauseCard({ clause, isPlainEnglish = false, onLocate })
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-1">
             {/* Their Clause */}
             <div>
-              <p className="text-[10px] uppercase tracking-widest text-[#FF3B3B]/80 font-semibold mb-1.5">
+              <p className="text-xs uppercase tracking-widest text-[#FF3B3B]/90 font-semibold mb-1.5">
                 Their Clause
               </p>
-              <div className="border-l-2 border-[#FF3B3B]/40 bg-[#FF3B3B]/[0.04] rounded-r-lg px-3 py-2.5">
-                <p className="text-xs text-white/80 leading-relaxed">
+              <div className="border-l-2 border-[#FF3B3B]/40 bg-[#FF3B3B]/[0.04] rounded-r-lg px-3.5 py-3">
+                <p className="text-sm text-white/90 leading-relaxed">
                   {negotiationPunch.original}
                 </p>
               </div>
@@ -371,11 +371,11 @@ export default function ClauseCard({ clause, isPlainEnglish = false, onLocate })
 
             {/* Your Counter */}
             <div>
-              <p className="text-[10px] uppercase tracking-widest text-[#00C851]/80 font-semibold mb-1.5">
+              <p className="text-xs uppercase tracking-widest text-[#00C851]/90 font-semibold mb-1.5">
                 Your Counter
               </p>
-              <div className="border-l-2 border-[#00C851]/40 bg-[#00C851]/[0.04] rounded-r-lg px-3 py-2.5">
-                <p className="text-xs text-white/80 leading-relaxed">
+              <div className="border-l-2 border-[#00C851]/40 bg-[#00C851]/[0.04] rounded-r-lg px-3.5 py-3">
+                <p className="text-sm text-white/90 leading-relaxed">
                   {negotiationPunch.suggested}
                 </p>
               </div>
@@ -384,10 +384,10 @@ export default function ClauseCard({ clause, isPlainEnglish = false, onLocate })
 
           {/* Reasoning */}
           <div className="mt-3">
-            <p className="text-[10px] uppercase tracking-widest text-[#9A9490] font-semibold mb-1">
+            <p className="text-xs uppercase tracking-widest text-[#9A9490] font-semibold mb-1">
               Why This Works
             </p>
-            <p className="text-xs italic text-[#9A9490] leading-relaxed">
+            <p className="text-sm text-[#C4C0BA] leading-relaxed">
               {negotiationPunch.reasoning}
             </p>
           </div>

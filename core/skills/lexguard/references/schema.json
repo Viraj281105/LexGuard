@@ -59,34 +59,18 @@
           "type": "number"
         },
         "courtroom": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/CourtroomView"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null
+          "$ref": "#/$defs/CourtroomView"
         },
         "consequences": {
-          "default": [],
           "items": {
             "$ref": "#/$defs/Consequence"
           },
+          "minItems": 1,
           "title": "Consequences",
           "type": "array"
         },
         "redline": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Redline"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null
+          "$ref": "#/$defs/Redline"
         }
       },
       "required": [
@@ -98,7 +82,10 @@
         "legal_explanation",
         "plain_english",
         "is_industry_standard",
-        "confidence"
+        "confidence",
+        "courtroom",
+        "consequences",
+        "redline"
       ],
       "title": "Clause",
       "type": "object"

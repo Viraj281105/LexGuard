@@ -74,9 +74,9 @@ class Clause(_Base):
     plain_english: str
     is_industry_standard: bool
     confidence: float = Field(ge=0, le=1)
-    courtroom: CourtroomView | None = None
-    consequences: list[Consequence] = []
-    redline: Redline | None = None
+    courtroom: CourtroomView
+    consequences: list[Consequence] = Field(min_length=1)
+    redline: Redline
 
 
 class LegalSource(_Base):
@@ -181,9 +181,9 @@ class ModelClause(_Base):
     plain_english: str
     is_industry_standard: bool
     confidence: float = Field(ge=0, le=1)
-    courtroom: CourtroomView | None = None
-    consequences: list[Consequence] = []
-    redline: Redline | None = None
+    courtroom: CourtroomView
+    consequences: list[Consequence] = Field(min_length=1)
+    redline: Redline
 
 
 class ModelAnalysis(_Base):

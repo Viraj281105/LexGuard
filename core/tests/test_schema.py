@@ -23,6 +23,9 @@ def make(**over):
             "quote": "Employee shall not compete with the Company for five (5) years worldwide.",
             "legal_explanation": "e", "plain_english": "p", "is_industry_standard": False,
             "confidence": 0.9,
+            "courtroom": {"prosecution": "p", "defense": "d", "verdict": "v"},
+            "consequences": [{"scenario": "s", "outcome": "o"}],
+            "redline": {"original": "o", "suggested": "s", "reasoning": "r"},
         }],
         "meta": {"model": "m", "prompt_version": "v0", "engine_version": "0.1.0"},
     }

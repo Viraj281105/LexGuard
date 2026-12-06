@@ -13,7 +13,10 @@ OPP = (ROOT / "evals/contracts/employment_oppressive.txt").read_text(encoding="u
 def _clause(i, quote, cat):
     return {"id": f"clause_{i:02d}", "title": "t", "category": cat, "severity": "high",
             "quote": quote, "legal_explanation": "e", "plain_english": "p",
-            "is_industry_standard": False, "confidence": 0.9}
+            "is_industry_standard": False, "confidence": 0.9,
+            "courtroom": {"prosecution": "p", "defense": "d", "verdict": "v"},
+            "consequences": [{"scenario": "s", "outcome": "o"}],
+            "redline": {"original": quote, "suggested": "fair", "reasoning": "r"}}
 
 
 def test_eval_harness_scores_mock():

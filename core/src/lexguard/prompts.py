@@ -6,7 +6,7 @@ import re
 from .rubric import SEVERITY_DEFINITIONS
 from .taxonomy import ClauseCategory
 
-PROMPT_VERSION = "2026.12-v1"
+PROMPT_VERSION = "2026.12-v2"
 
 _SEV = "\n".join(f"- {k.value}: {v}" for k, v in SEVERITY_DEFINITIONS.items())
 _CATS = ", ".join(c.value for c in ClauseCategory)
@@ -26,6 +26,10 @@ RULES
 - overall_score is 0-100 where HIGHER = SAFER. Vitals are 0-100 where HIGHER = RISKIER.
 - confidence is 0-1: how sure you are the clause is correctly identified and rated.
 - Add `missing_protections` for important protections absent from the contract.
+- For EVERY clause, you MUST include:
+  - `courtroom`: prosecution (worst-case risk for signer), defense (counterparty justification), verdict (balanced takeaway)
+  - `consequences`: 1-2 concrete real-world scenario + outcome pairs
+  - `redline`: original (the risky text), suggested (fair replacement counter-clause), reasoning (why this counter works)
 - Cite only real, well-known legal sources; leave legal_sources empty if unsure.
 - This is information, not legal advice. Respond with JSON only."""
 
