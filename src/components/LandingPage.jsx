@@ -9,7 +9,7 @@ import {
   ResponsiveContainer,
   Legend,
 } from "recharts";
-import { Scale, FileText } from "lucide-react";
+import { Moon, Scale, Sun, FileText } from "lucide-react";
 
 // ---------------------------------------------------------------------------
 // Reusable animated counter component — counts up when in view
@@ -173,21 +173,35 @@ function GoldButton({ children, onClick, floating = false }) {
  *   to transition from the landing page into the upload/analysis workflow.
  * @returns {React.ReactElement}
  */
-export default function LandingPage({ onEnter }) {
+export default function LandingPage({ onEnter, theme = "dark", onToggleTheme }) {
   return (
     <div className="landing-root" style={{ position: 'relative', zIndex: 1 }}>
       {/* ── Fixed Navbar ── */}
-      <nav style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100, height: 56, background: '#0A0A0F', borderBottom: '1px solid #22222E' }}>
+      <nav style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100, height: 56, background: 'var(--color-base)', borderBottom: '1px solid var(--color-border)' }}>
         <div style={{ maxWidth: 1200, margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 24px', height: '100%' }}>
           <div style={{ display: 'flex', alignItems: 'center' }}>
-            <Scale size={20} strokeWidth={1.8} style={{ color: '#C8A97E', flexShrink: 0 }} />
-            <span style={{ fontFamily: "'Playfair Display', Georgia, serif", fontWeight: 600, color: '#C8A97E', fontSize: '1.2rem', marginLeft: 10 }}>LexGuard</span>
-            <span style={{ color: '#9A9490', margin: '0 10px', fontSize: '0.6rem' }}>●</span>
-            <span style={{ fontFamily: "'DM Sans', system-ui, sans-serif", fontSize: '0.82rem', color: '#9A9490' }}>Read before you bleed.</span>
+            <Scale size={20} strokeWidth={1.8} style={{ color: 'var(--color-brand)', flexShrink: 0 }} />
+            <span style={{ fontFamily: "'Playfair Display', Georgia, serif", fontWeight: 600, color: 'var(--color-brand)', fontSize: '1.2rem', marginLeft: 10 }}>LexGuard</span>
+            <span style={{ color: 'var(--color-text-muted)', margin: '0 10px', fontSize: '0.6rem' }}>●</span>
+            <span style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)' }}>Read before you bleed.</span>
           </div>
-          <button onClick={onEnter} className="landing-navbar-cta">
-            Analyze Contract
-          </button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            {onToggleTheme && (
+              <button
+                type="button"
+                onClick={onToggleTheme}
+                aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors"
+                style={{ borderColor: 'var(--color-border)', color: 'var(--color-text-primary)', background: 'var(--color-surface)' }}
+              >
+                {theme === 'dark' ? <Sun size={15} style={{ color: 'var(--color-brand)' }} /> : <Moon size={15} style={{ color: 'var(--color-brand)' }} />}
+                <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
+              </button>
+            )}
+            <button onClick={onEnter} className="landing-navbar-cta">
+              Analyze Contract
+            </button>
+          </div>
         </div>
       </nav>
 

@@ -43,6 +43,76 @@
   --glow-critical: 0 0 16px rgba(255, 59, 59, 0.4), 0 0 40px rgba(255, 59, 59, 0.15);
 }
 
+/* Light theme tokens (StitchMCP: LexGuard Light — #FAF8F4 neutral + #8C6A3E bronze-gold) */
+:root[data-theme="light"] {
+  --color-base: #FAF8F4;
+  --color-surface: #FFFFFF;
+  --color-elevated: #F1ECE3;
+  --color-border: #DFD8CC;
+  --color-brand: #8C6A3E;
+  --color-risk-critical: #D92D20;
+  --color-risk-high: #D97706;
+  --color-risk-medium: #B45309;
+  --color-risk-low: #059669;
+  --color-text-primary: #1A1815;
+  --color-text-muted: #5E584F;
+}
+
+[data-theme="light"] .bg-base-bg {
+  background-color: var(--color-base) !important;
+}
+
+[data-theme="light"] .surface-glass {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid var(--color-border) !important;
+  box-shadow: 0 4px 20px rgba(26, 24, 21, 0.06) !important;
+}
+
+[data-theme="light"] .text-gradient {
+  background: linear-gradient(135deg, #6E512B 0%, #9E7B4F 50%, #6E512B 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+[data-theme="light"] .text-white,
+[data-theme="light"] .text-white\/95,
+[data-theme="light"] .text-white\/90,
+[data-theme="light"] .text-white\/85,
+[data-theme="light"] .text-white\/80,
+[data-theme="light"] .text-\[\#F0EDE8\] {
+  color: var(--color-text-primary) !important;
+}
+
+[data-theme="light"] .text-\[\#9A9490\],
+[data-theme="light"] .text-\[\#C4C0BA\],
+[data-theme="light"] .text-\[\#D2CEC8\] {
+  color: var(--color-text-muted) !important;
+}
+
+[data-theme="light"] .text-\[\#C8A97E\] {
+  color: var(--color-brand) !important;
+}
+
+[data-theme="light"] .border-\[\#22222E\] {
+  border-color: var(--color-border) !important;
+}
+
+[data-theme="light"] .bg-\[\#0A0A0F\]\/60,
+[data-theme="light"] .bg-\[\#0A0A0F\]\/50,
+[data-theme="light"] .bg-\[\#0A0A0F\]\/40 {
+  background-color: var(--color-elevated) !important;
+}
+
+[data-theme="light"] .bg-\[\#22222E\] {
+  background-color: var(--color-elevated) !important;
+}
+
+[data-theme="light"] .bg-grid {
+  background-image: linear-gradient(to right, rgba(26, 24, 21, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(26, 24, 21, 0.04) 1px, transparent 1px) !important;
+}
+
 /* ============================================
    Base Layer Overrides
    ============================================ */
