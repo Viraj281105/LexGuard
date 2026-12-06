@@ -119,7 +119,7 @@ export default function UploadScreen({ onFileUpload, onTextSubmit, onLoadDemo })
         {/* RIGHT COLUMN — Upload Zone (60%) */}
         <div className="w-full md:w-[62%] flex flex-col">
           {/* Tab headers — pill switcher */}
-          <div className="flex p-1 mb-6 rounded-lg self-start" style={{ background: '#111118', border: '1px solid #22222E' }}>
+          <div className="flex p-1 mb-6 rounded-lg self-start" style={{ background: 'var(--color-elevated)', border: '1px solid var(--color-border)' }}>
             {tabs.map((title, idx) => (
               <button
                 key={title}
@@ -127,9 +127,10 @@ export default function UploadScreen({ onFileUpload, onTextSubmit, onLoadDemo })
                 className={clsx(
                   "px-4 py-2 rounded-md text-sm font-medium transition-colors duration-200",
                   activeTab === idx
-                    ? "text-[#C8A97E] bg-[#1A1A24]"
+                    ? "text-[#C8A97E] shadow-sm"
                     : "text-[#9A9490] bg-transparent hover:text-white"
                 )}
+                style={activeTab === idx ? { background: 'var(--color-surface)' } : undefined}
               >
                 {title}
               </button>
@@ -147,7 +148,7 @@ export default function UploadScreen({ onFileUpload, onTextSubmit, onLoadDemo })
                       ? "border-[#C8A97E] bg-[#C8A97E]/5"
                       : "border-[#22222E] hover:border-[#C8A97E] hover:bg-[#C8A97E]/5"
                   )}
-                  style={{ background: dragActive ? undefined : 'linear-gradient(180deg, #111118 0%, #0A0A0F 100%)' }}
+                  style={{ background: dragActive ? undefined : 'var(--color-elevated)' }}
                   onDragOver={handleDragOver}
                   onDragLeave={handleDragLeave}
                   onDrop={handleDrop}
@@ -206,7 +207,8 @@ export default function UploadScreen({ onFileUpload, onTextSubmit, onLoadDemo })
                 <textarea
                   value={text}
                   onChange={(e) => setText(e.target.value)}
-                  className="w-full min-h-[12rem] rounded-lg p-4 resize-none placeholder:text-text-muted bg-[#111118] text-white border border-[#22222E] focus:border-[#C8A97E] focus:outline-none flex-1"
+                  className="w-full min-h-[12rem] rounded-lg p-4 resize-none placeholder:text-text-muted border border-[#22222E] focus:border-[#C8A97E] focus:outline-none flex-1"
+                  style={{ background: 'var(--color-surface)', color: 'var(--color-text-primary)' }}
                   placeholder={placeholderType}
                 />
                 <div className="w-full flex justify-between items-center mt-3">

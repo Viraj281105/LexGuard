@@ -289,24 +289,24 @@ export default function LandingPage({ onEnter, theme = "dark", onToggleTheme }) 
               animate={{ y: [0, -8, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
               style={{
-                background: 'rgba(17, 17, 24, 0.8)',
+                background: 'var(--color-surface)',
                 backdropFilter: 'blur(12px)',
-                border: '1px solid rgba(255, 59, 59, 0.15)',
+                border: '1px solid rgba(255, 59, 59, 0.25)',
                 borderRadius: 16,
                 padding: '28px 24px',
-                boxShadow: '0 0 40px rgba(255, 59, 59, 0.08), 0 4px 24px rgba(0,0,0,0.4)',
+                boxShadow: '0 4px 24px rgba(0,0,0,0.12)',
               }}
             >
               {/* Card header */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 20, paddingBottom: 16, borderBottom: '1px solid #22222E' }}>
-                <FileText size={16} style={{ color: '#C8A97E' }} />
-                <span style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '0.9rem', fontWeight: 600, color: '#F0EDE8' }}>NovaTech_Employment_Agreement.pdf</span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 20, paddingBottom: 16, borderBottom: '1px solid var(--color-border)' }}>
+                <FileText size={16} style={{ color: 'var(--color-brand)' }} />
+                <span style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '0.9rem', fontWeight: 600, color: 'var(--color-text-primary)' }}>NovaTech_Employment_Agreement.pdf</span>
               </div>
 
               {/* Clause row 1 */}
               <div style={{ marginBottom: 16 }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
-                  <span style={{ fontSize: '0.88rem', fontWeight: 500, color: '#F0EDE8' }}>Intellectual Property Assignment</span>
+                  <span style={{ fontSize: '0.88rem', fontWeight: 500, color: 'var(--color-text-primary)' }}>Intellectual Property Assignment</span>
                   <span className="badge-critical">CRITICAL</span>
                 </div>
                 <div style={{ height: 8, borderRadius: 4, background: 'linear-gradient(90deg, rgba(154,148,144,0.15) 0%, rgba(154,148,144,0.05) 100%)', width: '85%' }} />
@@ -346,7 +346,7 @@ export default function LandingPage({ onEnter, theme = "dark", onToggleTheme }) 
       {/* ═══════════════════════════════════════════════════════════════════
           SECTION 2 — THE PROBLEM
           ═══════════════════════════════════════════════════════════════════ */}
-      <section id="problem" style={{ background: '#111118', borderTop: '1px solid #22222E', borderBottom: '1px solid #22222E' }}>
+      <section id="problem" style={{ background: 'var(--color-elevated)', borderTop: '1px solid var(--color-border)', borderBottom: '1px solid var(--color-border)' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto', padding: '96px 24px' }}>
           <motion.h2
             className="landing-section-title font-display"
@@ -464,7 +464,7 @@ export default function LandingPage({ onEnter, theme = "dark", onToggleTheme }) 
             fontFamily: "'Playfair Display', Georgia, serif",
             fontSize: '1.1rem',
             fontWeight: 600,
-            color: '#C8A97E',
+            color: 'var(--color-brand)',
             marginBottom: 24,
             letterSpacing: '-0.01em',
           }}>
@@ -478,7 +478,7 @@ export default function LandingPage({ onEnter, theme = "dark", onToggleTheme }) 
               />
               <PolarAngleAxis
                 dataKey="axis"
-                tick={{ fill: "#9A9490", fontSize: 13, fontFamily: "DM Sans" }}
+                tick={{ fill: "var(--color-text-muted)", fontSize: 13, fontFamily: "Inter" }}
               />
               <PolarRadiusAxis
                 angle={90}
@@ -515,11 +515,11 @@ export default function LandingPage({ onEnter, theme = "dark", onToggleTheme }) 
                 wrapperStyle={{
                   fontFamily: "DM Sans",
                   fontSize: 12,
-                  color: "#9A9490",
+                  color: "var(--color-text-muted)",
                   paddingTop: 20,
                 }}
                 formatter={(value) => (
-                  <span style={{ color: '#9A9490' }}>{value}</span>
+                  <span style={{ color: 'var(--color-text-muted)' }}>{value}</span>
                 )}
               />
             </RadarChart>

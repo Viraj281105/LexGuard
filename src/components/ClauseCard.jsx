@@ -218,8 +218,11 @@ export default function ClauseCard({ clause, isPlainEnglish = false, onLocate })
             </button>
           )}
         </div>
-        <div className="border-l-2 border-[#C8A97E]/50 bg-[#0A0A0F]/60 rounded-r-lg px-4 py-3.5">
-          <p className="text-base text-[#F0EDE8] leading-relaxed">
+        <div
+          className="border-l-2 border-[#C8A97E]/50 rounded-r-lg px-4 py-3.5"
+          style={{ background: "var(--color-elevated)" }}
+        >
+          <p className="text-base leading-relaxed" style={{ color: "var(--color-text-primary)" }}>
             {originalText}
           </p>
         </div>
