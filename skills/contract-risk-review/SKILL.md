@@ -32,20 +32,28 @@ Work through the steps in order. Give every clause a `confidence` (high / medium
 wording is explicit, medium when it depends on context or a missing definition, low when it depends on
 law you cannot verify. Detail is in `references/`.
 
-1. **Classify.** Contract type, signer, other party, jurisdiction, approximate clause count.
-2. **Extract.** Every meaningful clause: short title, verbatim text (or close paraphrase if very long),
+1. **Classify.** Contract type, signer, other party, jurisdiction, approximate clause count. If the
+   signer is unclear and you cannot ask (for example a one-shot JSON run), assume the signer is the party
+   that did not draft the contract (the employee, freelancer, tenant or customer) and state that
+   assumption in the summary.
+2. **Extract.** Every meaningful clause. One clause = one distinct obligation, right or restriction.
+   Split an article that bundles unrelated obligations (for example an IP assignment and a moonlighting
+   ban), but do not split by sub-section number, and group routine boilerplate (notices, waiver,
+   entire agreement, severability) into a single "Boilerplate" clause rated low unless it hides a risk.
+   Typical contracts give 8-15 clauses; if you have more than 20, merge. For each clause: short title, verbatim text (or close paraphrase if very long),
    and a category from `references/clause-categories.md`.
 3. **Rate severity** (critical / high / medium / low) per `references/scoring-rubric.md`. Also say whether
    the clause is within normal market practice.
 4. **Simulate consequences** for each critical or high clause: exactly 3 concrete scenarios
    (trigger, outcome for the signer, severity).
-5. **Score** five vitals 0-100 (100 = most dangerous) and an overall health score (0 = very dangerous,
-   100 = fair and balanced), using the rubric.
-6. **Argue both sides** for each critical or high clause: prosecution (how it harms the signer), defense
+5. **Score** five vitals 0-100 (100 = most dangerous) and an overall health score (1-99, higher = better)
+   using the formula in the rubric.
+6. **Argue both sides** for each critical or high clause (for medium and low clauses set all three
+   courtroom fields to empty strings in JSON, or omit the section in the report): prosecution (how it harms the signer), defense
    (the strongest legitimate reason the other party has), and a verdict that says whether to accept,
    negotiate or refuse.
-7. **Draft negotiation punches** for each critical or high clause: the exact problem language, a fairer
-   replacement in contract English, and one sentence of reasoning.
+7. **Draft negotiation punches** for each critical or high clause: the exact problem language (copied verbatim from the
+   contract, same rules as quotes), a fairer replacement in contract English, and one sentence of reasoning.
 8. **Check for missing protections.** List standard protections this contract type normally has but this
    one lacks (for example a liability cap, a mutual indemnity, a cure period, a carve-out for prior
    inventions, severance, a data-deletion right). See `references/missing-protections.md`. Report only
@@ -55,7 +63,7 @@ law you cannot verify. Detail is in `references/`.
 
 ## Output
 
-Default to a readable report, in this order: headline verdict and score, vitals table, clause table
+Order clauses by severity (critical first), then by their position in the contract. Default to a readable report, in this order: headline verdict and score, vitals table, clause table
 (sorted by severity), then a detailed section per critical or high clause, then plain-English summary,
 then the disclaimer. Use the template in `references/output-template.md`.
 
@@ -72,8 +80,9 @@ only the verdict, the top three risks and the single most important change to as
 
 - Counts in the headline equal the clauses listed.
 - Every clause has a confidence level, and low-confidence findings are worded as questions to check.
-- Overall score matches the findings: several critical clauses means below 30.
+- Overall score is computed with the rubric formula (never 0 or 100); three or more critical clauses means below 30.
 - Every critical or high clause has 3 scenarios and a counter-clause.
+- Clauses are ordered by severity, then contract position.
 - Every quote is copied exactly from the text, including capitalisation. Do not alter it to fit a sentence.
 
 ## Example

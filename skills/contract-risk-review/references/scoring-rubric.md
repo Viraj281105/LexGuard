@@ -19,15 +19,33 @@ is within market practice for this contract type and jurisdiction.
 - **ipOwnershipRisk**: danger of losing ownership of existing or personal work.
 Base each score on named clauses. If a dimension does not apply to this contract type, use 0 and say so.
 
-## Overall contract health (0-100, higher = better)
-Start at 100. Subtract per clause: critical -20 to -25 for the first two, then -8 each; high -8 to -12
-(-5 each beyond the third); medium -3 to -5. This keeps scores from collapsing to 0 so that a bad and a
-terrible contract can still be told apart. Floor at 0. Adjust up to ±10 for the vitals average.
-Several critical clauses should land under 30.
-Risk level: <=25 critical, 26-50 high, 51-75 medium, 76+ low.
+## Overall contract health (1-99, higher = better)
+Compute a penalty P from the clause severities, then convert it to a score. This never reaches 0, so a
+bad contract and a terrible one still differ.
+
+    P     = 20 x (critical clauses) + 8 x (high) + 2 x (medium) + 0 x (low)
+    score = round(100 x 25 / (25 + P))
+
+Then adjust using the average of the five vitals, from this table, and clamp the result to 1-99:
+
+| Vitals average | Adjustment |
+|---|---|
+| 80 or more | -5 |
+| 60 to 79 | -2 |
+| 40 to 59 | 0 |
+| 20 to 39 | +2 |
+| below 20 | +5 |
+ The adjustment applies after the formula, so it can
+never lift a score above what the clauses justify by more than 5 points.
+
+Worked values: no findings -> 99; one critical -> 56; two critical -> 38; three critical -> 29;
+four critical + three high + two medium (P = 108) -> 19.
+
+Risk level from the score: <=25 critical, 26-50 high, 51-75 medium, 76+ low. Three or more critical
+clauses should land under 30; if your score disagrees, re-check your severities, not the formula.
 
 ## Clause confidence
 - **high**: explicit wording, no dependence on outside law.
 - **medium**: depends on context, a definition, or another section not shown.
-- **low**: depends on jurisdiction-specific law or facts you cannot verify. Phrase it as a question to check.
+- **low**: depends on jurisdiction-specific law or facts you cannot verify. Phrase it as a question to check, for example: "Is a 24-month nationwide non-compete enforceable where you live? Confirm with a local lawyer before relying on this clause."
 Confidence does not change severity; it tells the reader how much to verify.

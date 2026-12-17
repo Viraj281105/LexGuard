@@ -42,9 +42,9 @@
     },
     "overallScore": {
       "type": "integer",
-      "minimum": 0,
-      "maximum": 100,
-      "description": "Contract health; lower = more dangerous"
+      "minimum": 1,
+      "maximum": 99,
+      "description": "Contract health from the rubric formula (1-99); lower = more dangerous"
     },
     "riskLevel": {
       "enum": [
