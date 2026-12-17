@@ -13,6 +13,7 @@ export default function UploadScreen({ onFileUpload, onTextSubmit, onLoadDemo })
   const [activeTab, setActiveTab] = useState(0);
   const [dragActive, setDragActive] = useState(false);
   const [file, setFile] = useState(null);
+  const [fileError, setFileError] = useState("");
   const [text, setText] = useState("");
   const [placeholderType, setPlaceholderType] = useState("Paste your employment agreement, terms of service, freelance contract, or any legal document here...");
 
@@ -30,13 +31,21 @@ export default function UploadScreen({ onFileUpload, onTextSubmit, onLoadDemo })
     const droppedFile = e.dataTransfer.files[0];
     if (droppedFile && droppedFile.type === "application/pdf") {
       setFile(droppedFile);
+      setFileError("");
+    } else if (droppedFile) {
+      setFileError("Only PDF files are supported. Paste the text instead for other formats.");
     }
   };
   const fileInputRef = React.useRef(null);
   const triggerFileSelect = () => fileInputRef.current?.click();
   const handleFileChange = (e) => {
     const selected = e.target.files[0];
-    if (selected && selected.type === "application/pdf") setFile(selected);
+    if (selected && selected.type === "application/pdf") {
+      setFile(selected);
+      setFileError("");
+    } else if (selected) {
+      setFileError("Only PDF files are supported. Paste the text instead for other formats.");
+    }
   };
 
   const handleAnalyzeFile = () => {
@@ -156,7 +165,7 @@ export default function UploadScreen({ onFileUpload, onTextSubmit, onLoadDemo })
                   <Upload className="w-12 h-12 text-[#C8A97E] mb-3 opacity-60" />
                   <p className="text-lg font-medium">Drag & Drop your contract here</p>
                   <p className="text-sm text-text-muted mt-1">or click to browse</p>
-                  <p className="text-xs text-[#9A9490] mt-2">Supports PDF, DOC, and plain text</p>
+                  <p className="text-xs text-[#9A9490] mt-2">PDF files up to 10 MB (or paste text)</p>
                   <input
                     type="file"
                     accept="application/pdf"
@@ -165,6 +174,9 @@ export default function UploadScreen({ onFileUpload, onTextSubmit, onLoadDemo })
                     onChange={handleFileChange}
                   />
                 </div>
+                {fileError && (
+                  <p role="alert" className="mt-3 text-sm text-[#FF3B3B]">{fileError}</p>
+                )}
                 {file && (
                   <div className="mt-4 w-full flex items-center justify-between surface-glass rounded-lg px-4 py-3">
                     <div className="flex items-center space-x-2">

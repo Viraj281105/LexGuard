@@ -14,11 +14,12 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        manualChunks: {
-          vendor: ['react', 'react-dom'],
-          motion: ['framer-motion'],
-          charts: ['recharts'],
-          pdf: ['pdfjs-dist'],
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return;
+          if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) return 'vendor';
+          if (id.includes('framer-motion')) return 'motion';
+          if (id.includes('recharts') || id.includes('d3-')) return 'charts';
+          if (id.includes('pdfjs-dist')) return 'pdf';
         },
       },
     },

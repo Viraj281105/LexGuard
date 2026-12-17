@@ -1,21 +1,21 @@
-import React, { useCallback, lazy, Suspense, useReducer } from "react";
+import React from "react";
 import { Scale } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { analyzeContract } from "./lib/ai";
 import { useAnalysis } from "./hooks/useAnalysis";
 import LandingPage from "./components/LandingPage";
 import UploadScreen from "./components/UploadScreen";
 import PipelineScreen from "./components/PipelineScreen";
-
 import DashboardScreen from "./components/DashboardScreen";
 
-// Stub components to prevent crashes during development
-
 const ErrorScreen = ({ errorMessage, onDismiss }) => (
-  <div className="flex flex-col items-center justify-center h-full text-white">
-    <p className="mb-4 text-red-400">Error: {errorMessage}</p>
-    <button onClick={onDismiss} className="px-4 py-2 bg-red-600 rounded">
-      Dismiss
+  <div role="alert" className="flex flex-col items-center justify-center min-h-[60vh] px-6 text-center text-white">
+    <h2 className="mb-2 text-2xl font-semibold text-[#FF3B3B]">Something went wrong</h2>
+    <p className="mb-6 max-w-md text-[#9A9490]">{errorMessage || 'An unexpected error occurred.'}</p>
+    <button
+      onClick={onDismiss}
+      className="px-6 py-2 rounded-lg border border-[#C8A97E] text-[#C8A97E] hover:bg-[#C8A97E] hover:text-black transition-colors"
+    >
+      Try again
     </button>
   </div>
 );
@@ -70,16 +70,6 @@ const App = () => {
         return <PipelineScreen currentStage={currentStage} currentStageLabel={currentStageLabel} fileName={fileName} />;
 
       case "complete":
-        return (
-          <DashboardScreen
-            analysisResult={analysisResult}
-            fileName={fileName}
-            isPlainEnglish={isPlainEnglish}
-            onTogglePlainEnglish={togglePlainEnglish}
-            onReset={reset}
-          />
-        );
-      case "demo":
         return (
           <DashboardScreen
             analysisResult={analysisResult}

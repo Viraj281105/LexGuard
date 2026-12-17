@@ -7,7 +7,7 @@ An AI-Powered Legal War Room that reads every contract clause as a plaintiff's a
 [![React 18](https://img.shields.io/badge/React-18-61DAFB?style=flat&logo=react&logoColor=white)](https://react.dev)
 [![Vite 5](https://img.shields.io/badge/Vite-5-646CFF?style=flat&logo=vite&logoColor=white)](https://vitejs.dev)
 [![TailwindCSS](https://img.shields.io/badge/TailwindCSS-v3-06B6D4?style=flat&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![Gemini 2.0 Flash](https://img.shields.io/badge/Gemini-2.0_Flash-4285F4?style=flat&logo=google&logoColor=white)](https://deepmind.google/technologies/gemini/)
+[![Gemini 2.5 Flash](https://img.shields.io/badge/Gemini-2.5_Flash-4285F4?style=flat&logo=google&logoColor=white)](https://deepmind.google/technologies/gemini/)
 [![Firebase](https://img.shields.io/badge/Firebase-Hosting-FFCA28?style=flat&logo=firebase&logoColor=black)](https://firebase.google.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-00C851?style=flat)](https://opensource.org/licenses/MIT)
 
@@ -58,7 +58,7 @@ One toggle switches the entire analysis from legal precision to **sixth-grade pl
 
 ## 🧠 AI Pipeline: Seven Reasoning Stages
 
-All seven stages execute in a **single Gemini 2.0 Flash call** with Search Grounding enabled. Click any stage to learn more.
+All seven stages execute in a **single Gemini 2.5 Flash call** with Search Grounding enabled. Click any stage to learn more.
 
 | # | Stage | Description | Tag |
 |:-:|-------|-------------|-----|
@@ -125,7 +125,7 @@ DASHBOARD OUTPUT
 **No bloat. Every dependency earns its place.**
 
 ## Google Services Used
-- **Gemini 2.0 Flash** — 7-stage adversarial contract analysis with structured JSON output
+- **Gemini 2.5 Flash** — 7-stage adversarial contract analysis with structured JSON output
 - **Google Search Grounding** — real-time legal source citations via Gemini grounding API
 - **Google Cloud Text-to-Speech** — Neural2 voice narration of prosecution arguments  
 - **Firebase Hosting** — production deployment on Google Cloud Platform
@@ -162,6 +162,8 @@ Add your keys to the `.env` file:
 VITE_GEMINI_API_KEY=your_gemini_api_key_here
 VITE_GOOGLE_TTS_KEY=your_google_tts_key_here
 ```
+
+> **Security note:** `VITE_*` keys are bundled into the browser. Restrict them by HTTP referrer/API in Google Cloud Console. For production, proxy the Gemini call through a Cloud Function.
 
 ```bash
 # 4. Start the development server
@@ -211,27 +213,20 @@ LexGuard/
 ├── public/
 ├── src/
 │   ├── components/
-│   │   ├── ClauseCard.jsx              # Individual clause analysis display
-│   │   ├── Courtroom.jsx               # Prosecution vs Defense adversarial view
-│   │   ├── VitalsMonitor.jsx           # 5-dimension risk gauges
-│   │   ├── ConsequenceSimulator.jsx    # Scenario generation display
-│   │   ├── NegotiationPunch.jsx        # Counter-clause recommendations
-│   │   ├── FileUpload.jsx              # PDF & text input handler
-│   │   ├── Pipeline.jsx                # 7-stage reasoning visualization
-│   │   └── PlainEnglishToggle.jsx      # Legal ↔ Plain English switch
-│   ├── services/
-│   │   ├── gemini.js                   # Gemini API integration & 7-stage orchestration
-│   │   ├── pdfParser.js                # Client-side PDF extraction (pdfjs-dist)
-│   │   ├── tts.js                      # Cloud Text-to-Speech integration
-│   │   └── demoData.js                 # Preloaded NovaTech contract analysis results
-│   ├── hooks/
-│   │   └── useContractAnalysis.js      # State machine for analysis pipeline (useReducer)
+│   │   ├── LandingPage.jsx   UploadScreen.jsx   PipelineScreen.jsx
+│   │   ├── DashboardScreen.jsx   VitalsPanel.jsx
+│   │   └── ClauseCard.jsx      # Courtroom, consequences, negotiation, TTS
+│   ├── constants/demo.js       # Preloaded NovaTech contract + analysis
+│   ├── hooks/useAnalysis.js    # useReducer state machine
+│   ├── lib/
+│   │   ├── ai.js               # Gemini call + Search grounding
+│   │   ├── validate.js         # JSON extraction + output normalisation
+│   │   ├── pdfParser.js        # Client-side PDF text extraction
+│   │   └── utils.js
+│   ├── __tests__/              # vitest
 │   ├── App.jsx
 │   └── main.jsx
 ├── .env.example
-├── package.json
-├── vite.config.js
-├── tailwind.config.js
 └── README.md
 ```
 
@@ -264,16 +259,16 @@ Google Search Grounding retrieves **real legal statutes, case law, and regulator
 LexGuard was architected to directly address each evaluation dimension:
 
 ### Technical Depth
-Seven sequential adversarial reasoning stages, five-dimensional risk scoring system, client-side PDF parsing, Web Audio API integration for TTS courtroom audio, useReducer state machine for analysis pipeline management, and Google Search Grounding with grounding metadata extraction. Zero manual coding — entire codebase generated through AI prompting.
+Seven sequential adversarial reasoning stages, five-dimensional risk scoring system, client-side PDF parsing, Web Audio API integration for TTS courtroom audio, useReducer state machine for analysis pipeline management, and Google Search Grounding with grounding metadata extraction.
 
 ### Use of AI Tools
-- **Gemini 2.0 Flash** for multi-stage adversarial reasoning
+- **Gemini 2.5 Flash** for multi-stage adversarial reasoning
 - **Google Search Grounding** for RAG (satisfies the vector retrieval requirement with live search)
 - **Google Cloud TTS** for dramatic courtroom audio narration
 - Seven-stage pipeline framed as a sequential multi-stage reasoning workflow — accurate and impressive without overclaiming
 
 ### Execution Quality
-Full end-to-end demo flow with a preloaded NovaTech contract that bypasses the Gemini API entirely — judges see a flawless dashboard in under 15 seconds regardless of API quota or network conditions. Build compiles clean with zero errors.
+Full end-to-end demo flow with a preloaded NovaTech contract that bypasses the Gemini API entirely — judges see a flawless dashboard in under 15 seconds regardless of API quota or network conditions.
 
 ### Problem Statement Coverage
 - ✅ Clause extraction and classification
@@ -294,7 +289,7 @@ Full end-to-end demo flow with a preloaded NovaTech contract that bypasses the G
 | `npm run dev` | Start development server with hot reload |
 | `npm run build` | Build for production |
 | `npm run preview` | Preview production build locally |
-| `npm run lint` | Run ESLint for code quality |
+| `npm test` | Run the vitest unit tests |
 
 ---
 
@@ -308,7 +303,7 @@ Contributions are welcome! Here's how to get started:
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request with a clear description of your changes
 
-Please ensure your code follows the existing style conventions and passes lint checks.
+Please ensure `npm test` and `npm run build` pass.
 
 ---
 
@@ -321,7 +316,7 @@ Distributed under the **MIT License**. See the [LICENSE](https://github.com/Vira
 ## 🙏 Acknowledgments
 
 - **Google** and **Scaler School of Technology** for hosting PromptWars
-- **Gemini 2.0 Flash** for powering the seven-stage reasoning pipeline
+- **Gemini 2.5 Flash** for powering the seven-stage reasoning pipeline
 - **The legal community** for centuries of making contracts deliberately unreadable — giving us a problem worth solving
 
 ---

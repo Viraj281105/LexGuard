@@ -218,25 +218,25 @@ export function useAnalysis() {
     // Set uploading state and remember the file name
     dispatch({ type: ActionTypes.SET_UPLOAD, payload: file.name });
 
+    let text;
     try {
-      const text = await extractTextFromPDF(file);
+      text = await extractTextFromPDF(file);
       dispatch({ type: ActionTypes.SET_RAW_TEXT, payload: text });
     } catch (e) {
       dispatch({ type: ActionTypes.SET_ERROR, payload: e.message || 'Failed to extract text from PDF.' });
       return;
     }
 
-    // Begin analysis phase
+    // Begin analysis phase (use the freshly extracted `text`, not stale state)
     dispatch({ type: ActionTypes.SET_ANALYZING });
 
     try {
-      const result = await analyzeContract(state.rawText, onStageUpdate);
+      const result = await analyzeContract(text, onStageUpdate);
       dispatch({ type: ActionTypes.SET_COMPLETE, payload: result });
     } catch (e) {
       dispatch({ type: ActionTypes.SET_ERROR, payload: e.message || 'Analysis failed.' });
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state.rawText]);
+  }, [onStageUpdate]);
 
   // ---------------------------------------------------------------------------
   // Action: analyze raw pasted text
