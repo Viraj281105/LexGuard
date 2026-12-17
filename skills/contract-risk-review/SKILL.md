@@ -28,7 +28,9 @@ seven-stage method. This is an informational analysis, not legal advice.
 
 ## Workflow
 
-Work through the stages in order. Detail is in `references/`.
+Work through the steps in order. Give every clause a `confidence` (high / medium / low): high when the
+wording is explicit, medium when it depends on context or a missing definition, low when it depends on
+law you cannot verify. Detail is in `references/`.
 
 1. **Classify.** Contract type, signer, other party, jurisdiction, approximate clause count.
 2. **Extract.** Every meaningful clause: short title, verbatim text (or close paraphrase if very long),
@@ -44,7 +46,11 @@ Work through the stages in order. Detail is in `references/`.
    negotiate or refuse.
 7. **Draft negotiation punches** for each critical or high clause: the exact problem language, a fairer
    replacement in contract English, and one sentence of reasoning.
-8. **Translate to plain English** at about a 6th-grade reading level, using "you" and "they". Be direct
+8. **Check for missing protections.** List standard protections this contract type normally has but this
+   one lacks (for example a liability cap, a mutual indemnity, a cure period, a carve-out for prior
+   inventions, severance, a data-deletion right). See `references/missing-protections.md`. Report only
+   absences you can confirm from the full text, and say if the text may be incomplete.
+9. **Translate to plain English** at about a 6th-grade reading level, using "you" and "they". Be direct
    about what the clause lets them do. Finish with a 2-3 sentence plain summary.
 
 ## Output
@@ -54,7 +60,7 @@ Default to a readable report, in this order: headline verdict and score, vitals 
 then the disclaimer. Use the template in `references/output-template.md`.
 
 If the user asks for JSON, or wants to feed an app, emit exactly the schema in
-`references/output-schema.json`: raw JSON only, with counts matching the clauses array and sequential
+`references/output-schema.json` (it includes `confidence` per clause and a `missingProtections` list): raw JSON only, with counts matching the clauses array and sequential
 ids (`clause_01`, `clause_02`, ...). Critical and high clauses require exactly 3 `consequences` and a
 `negotiationPunch`. For medium and low clauses both are optional: use `[]` / `null` when there is
 nothing worth adding.
@@ -65,6 +71,7 @@ only the verdict, the top three risks and the single most important change to as
 ## Consistency checks before answering
 
 - Counts in the headline equal the clauses listed.
+- Every clause has a confidence level, and low-confidence findings are worded as questions to check.
 - Overall score matches the findings: several critical clauses means below 30.
 - Every critical or high clause has 3 scenarios and a counter-clause.
 - Every quote is copied exactly from the text, including capitalisation. Do not alter it to fit a sentence.

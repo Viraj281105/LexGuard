@@ -25,3 +25,9 @@ Start at 100. Subtract per clause: critical -20 to -25 for the first two, then -
 terrible contract can still be told apart. Floor at 0. Adjust up to ±10 for the vitals average.
 Several critical clauses should land under 30.
 Risk level: <=25 critical, 26-50 high, 51-75 medium, 76+ low.
+
+## Clause confidence
+- **high**: explicit wording, no dependence on outside law.
+- **medium**: depends on context, a definition, or another section not shown.
+- **low**: depends on jurisdiction-specific law or facts you cannot verify. Phrase it as a question to check.
+Confidence does not change severity; it tells the reader how much to verify.

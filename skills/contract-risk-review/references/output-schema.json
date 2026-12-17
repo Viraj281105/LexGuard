@@ -2,37 +2,238 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "ContractRiskReview",
   "type": "object",
-  "required": ["contractType", "partiesInvolved", "jurisdiction", "overallScore", "riskLevel", "vitals", "summary", "totalClauses", "criticalCount", "highCount", "mediumCount", "lowCount", "clauses"],
+  "required": [
+    "contractType",
+    "partiesInvolved",
+    "jurisdiction",
+    "overallScore",
+    "riskLevel",
+    "vitals",
+    "summary",
+    "totalClauses",
+    "criticalCount",
+    "highCount",
+    "mediumCount",
+    "lowCount",
+    "clauses",
+    "missingProtections"
+  ],
   "properties": {
-    "contractType": { "type": "string" },
-    "partiesInvolved": { "type": "object", "required": ["signerParty", "otherParty"], "properties": { "signerParty": { "type": "string" }, "otherParty": { "type": "string" } } },
-    "jurisdiction": { "type": "string" },
-    "overallScore": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Contract health; lower = more dangerous" },
-    "riskLevel": { "enum": ["critical", "high", "medium", "low"] },
-    "vitals": { "type": "object", "required": ["financialRisk", "privacyExposure", "powerBalance", "exitFreedom", "ipOwnershipRisk"], "additionalProperties": { "type": "integer", "minimum": 0, "maximum": 100 } },
-    "summary": { "type": "object", "required": ["legal", "plainEnglish"], "properties": { "legal": { "type": "string" }, "plainEnglish": { "type": "string" } } },
-    "totalClauses": { "type": "integer" },
-    "criticalCount": { "type": "integer" },
-    "highCount": { "type": "integer" },
-    "mediumCount": { "type": "integer" },
-    "lowCount": { "type": "integer" },
+    "contractType": {
+      "type": "string"
+    },
+    "partiesInvolved": {
+      "type": "object",
+      "required": [
+        "signerParty",
+        "otherParty"
+      ],
+      "properties": {
+        "signerParty": {
+          "type": "string"
+        },
+        "otherParty": {
+          "type": "string"
+        }
+      }
+    },
+    "jurisdiction": {
+      "type": "string"
+    },
+    "overallScore": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Contract health; lower = more dangerous"
+    },
+    "riskLevel": {
+      "enum": [
+        "critical",
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "vitals": {
+      "type": "object",
+      "required": [
+        "financialRisk",
+        "privacyExposure",
+        "powerBalance",
+        "exitFreedom",
+        "ipOwnershipRisk"
+      ],
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 100
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "legal",
+        "plainEnglish"
+      ],
+      "properties": {
+        "legal": {
+          "type": "string"
+        },
+        "plainEnglish": {
+          "type": "string"
+        }
+      }
+    },
+    "totalClauses": {
+      "type": "integer"
+    },
+    "criticalCount": {
+      "type": "integer"
+    },
+    "highCount": {
+      "type": "integer"
+    },
+    "mediumCount": {
+      "type": "integer"
+    },
+    "lowCount": {
+      "type": "integer"
+    },
     "clauses": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "title", "category", "severity", "originalText", "legalExplanation", "plainEnglish", "isIndustryStandard", "courtroom", "consequences", "negotiationPunch"],
+        "required": [
+          "id",
+          "title",
+          "category",
+          "severity",
+          "originalText",
+          "legalExplanation",
+          "plainEnglish",
+          "isIndustryStandard",
+          "courtroom",
+          "consequences",
+          "negotiationPunch",
+          "confidence"
+        ],
         "properties": {
-          "id": { "type": "string", "pattern": "^clause_[0-9]{2,}$" },
-          "title": { "type": "string" },
-          "category": { "enum": ["IP", "Privacy", "Financial", "Termination", "Arbitration", "NonCompete", "Liability", "General"] },
-          "severity": { "enum": ["critical", "high", "medium", "low"] },
-          "originalText": { "type": "string" },
-          "legalExplanation": { "type": "string" },
-          "plainEnglish": { "type": "string" },
-          "isIndustryStandard": { "type": "boolean" },
-          "courtroom": { "type": "object", "required": ["prosecution", "defense", "verdict"], "additionalProperties": { "type": "string" } },
-          "consequences": { "type": "array", "items": { "type": "object", "required": ["scenario", "outcome", "severity"], "properties": { "scenario": { "type": "string" }, "outcome": { "type": "string" }, "severity": { "enum": ["critical", "high", "medium", "low"] } } } },
-          "negotiationPunch": { "type": ["object", "null"], "required": ["original", "suggested", "reasoning"], "additionalProperties": { "type": "string" } }
+          "id": {
+            "type": "string",
+            "pattern": "^clause_[0-9]{2,}$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "category": {
+            "enum": [
+              "IP",
+              "Privacy",
+              "Financial",
+              "Termination",
+              "Arbitration",
+              "NonCompete",
+              "Liability",
+              "General"
+            ]
+          },
+          "severity": {
+            "enum": [
+              "critical",
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "originalText": {
+            "type": "string"
+          },
+          "legalExplanation": {
+            "type": "string"
+          },
+          "plainEnglish": {
+            "type": "string"
+          },
+          "isIndustryStandard": {
+            "type": "boolean"
+          },
+          "courtroom": {
+            "type": "object",
+            "required": [
+              "prosecution",
+              "defense",
+              "verdict"
+            ],
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "consequences": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "scenario",
+                "outcome",
+                "severity"
+              ],
+              "properties": {
+                "scenario": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                },
+                "severity": {
+                  "enum": [
+                    "critical",
+                    "high",
+                    "medium",
+                    "low"
+                  ]
+                }
+              }
+            }
+          },
+          "negotiationPunch": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "required": [
+              "original",
+              "suggested",
+              "reasoning"
+            ],
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "confidence": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          }
+        }
+      }
+    },
+    "missingProtections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "protection",
+          "whyItMatters"
+        ],
+        "properties": {
+          "protection": {
+            "type": "string"
+          },
+          "whyItMatters": {
+            "type": "string"
+          }
         }
       }
     }

@@ -10,16 +10,19 @@ Health score: <n>/100 (<risk level>) | Clauses: <total> (<c> critical, <h> high,
 |---|---:|---|
 
 ### Clauses
-| # | Clause | Category | Severity | Market standard? |
-|---|---|---|---|---|
+| # | Clause | Category | Severity | Confidence | Market standard? |
+|---|---|---|---|---|---|
 
-### <Clause title> (<severity>)
+### <Clause title> (<severity>, confidence: <high|medium|low>)
 > "<verbatim text>"
 **What it means:** <legal analysis, 2-3 sentences>
 **In plain English:** <6th-grade>
 **Prosecution:** ...  **Defense:** ...  **Verdict:** ...
 **What could happen:** 1) ... 2) ... 3) ... (illustrative estimates)
 **Ask for instead:** "<replacement language>" - <one-sentence reason>
+
+### Missing protections
+- <protection> - <why it matters> (or "None found"; note if the text may be incomplete)
 
 ### Plain-English summary
 <2-3 sentences>
