@@ -1,0 +1,29 @@
+# Report template
+
+```
+## Verdict: <Do not sign as written | Negotiate before signing | Mostly fine, small edits | Looks fair>
+Contract: <type> | You: <signer> | Other party: <party> | Jurisdiction: <jx or Not specified>
+Health score: <n>/100 (<risk level>) | Clauses: <total> (<c> critical, <h> high, <m> medium, <l> low)
+
+### Vitals
+| Dimension | Score | Why |
+|---|---:|---|
+
+### Clauses
+| # | Clause | Category | Severity | Market standard? |
+|---|---|---|---|---|
+
+### <Clause title> (<severity>)
+> "<verbatim text>"
+**What it means:** <legal analysis, 2-3 sentences>
+**In plain English:** <6th-grade>
+**Prosecution:** ...  **Defense:** ...  **Verdict:** ...
+**What could happen:** 1) ... 2) ... 3) ... (illustrative estimates)
+**Ask for instead:** "<replacement language>" - <one-sentence reason>
+
+### Plain-English summary
+<2-3 sentences>
+
+*This is an informational analysis, not legal advice. For anything with significant money, IP or career
+impact, have a licensed attorney in your jurisdiction review the contract.*
+```
