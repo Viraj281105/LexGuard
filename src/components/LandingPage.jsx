@@ -1,5 +1,5 @@
 import React, { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useScroll, useSpring } from "framer-motion";
 import {
   RadarChart,
   PolarGrid,
@@ -9,7 +9,8 @@ import {
   ResponsiveContainer,
   Legend,
 } from "recharts";
-import { Scale, FileText } from "lucide-react";
+import { Moon, Scale, Sun, FileText } from "lucide-react";
+import AgentShowcase from "./AgentShowcase";
 
 // ---------------------------------------------------------------------------
 // Reusable animated counter component — counts up when in view
@@ -173,21 +174,50 @@ function GoldButton({ children, onClick, floating = false }) {
  *   to transition from the landing page into the upload/analysis workflow.
  * @returns {React.ReactElement}
  */
-export default function LandingPage({ onEnter }) {
+export default function LandingPage({ onEnter, theme = "dark", onToggleTheme }) {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 160, damping: 24 });
+
   return (
     <div className="landing-root" style={{ position: 'relative', zIndex: 1 }}>
       {/* ── Fixed Navbar ── */}
-      <nav style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100, height: 56, background: '#0A0A0F', borderBottom: '1px solid #22222E' }}>
+      <nav style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100, height: 56, background: 'var(--color-base)', borderBottom: '1px solid var(--color-border)' }}>
+        <motion.div
+          style={{
+            scaleX,
+            transformOrigin: '0%',
+            position: 'absolute',
+            bottom: 0,
+            left: 0,
+            right: 0,
+            height: 2,
+            background: 'var(--color-brand)',
+          }}
+        />
         <div style={{ maxWidth: 1200, margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 24px', height: '100%' }}>
           <div style={{ display: 'flex', alignItems: 'center' }}>
-            <Scale size={20} strokeWidth={1.8} style={{ color: '#C8A97E', flexShrink: 0 }} />
-            <span style={{ fontFamily: "'Playfair Display', Georgia, serif", fontWeight: 600, color: '#C8A97E', fontSize: '1.2rem', marginLeft: 10 }}>LexGuard</span>
-            <span style={{ color: '#9A9490', margin: '0 10px', fontSize: '0.6rem' }}>●</span>
-            <span style={{ fontFamily: "'DM Sans', system-ui, sans-serif", fontSize: '0.82rem', color: '#9A9490' }}>Read before you bleed.</span>
+            <Scale size={20} strokeWidth={1.8} style={{ color: 'var(--color-brand)', flexShrink: 0 }} />
+            <span style={{ fontFamily: "'Playfair Display', Georgia, serif", fontWeight: 600, color: 'var(--color-brand)', fontSize: '1.2rem', marginLeft: 10 }}>LexGuard</span>
+            <span style={{ color: 'var(--color-text-muted)', margin: '0 10px', fontSize: '0.6rem' }}>●</span>
+            <span style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)' }}>Read before you bleed.</span>
           </div>
-          <button onClick={onEnter} className="landing-navbar-cta">
-            Analyze Contract
-          </button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            {onToggleTheme && (
+              <button
+                type="button"
+                onClick={onToggleTheme}
+                aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors"
+                style={{ borderColor: 'var(--color-border)', color: 'var(--color-text-primary)', background: 'var(--color-surface)' }}
+              >
+                {theme === 'dark' ? <Sun size={15} style={{ color: 'var(--color-brand)' }} /> : <Moon size={15} style={{ color: 'var(--color-brand)' }} />}
+                <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
+              </button>
+            )}
+            <button onClick={onEnter} className="landing-navbar-cta">
+              Analyze Contract
+            </button>
+          </div>
         </div>
       </nav>
 
@@ -275,24 +305,24 @@ export default function LandingPage({ onEnter }) {
               animate={{ y: [0, -8, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
               style={{
-                background: 'rgba(17, 17, 24, 0.8)',
+                background: 'var(--color-surface)',
                 backdropFilter: 'blur(12px)',
-                border: '1px solid rgba(255, 59, 59, 0.15)',
+                border: '1px solid rgba(255, 59, 59, 0.25)',
                 borderRadius: 16,
                 padding: '28px 24px',
-                boxShadow: '0 0 40px rgba(255, 59, 59, 0.08), 0 4px 24px rgba(0,0,0,0.4)',
+                boxShadow: '0 4px 24px rgba(0,0,0,0.12)',
               }}
             >
               {/* Card header */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 20, paddingBottom: 16, borderBottom: '1px solid #22222E' }}>
-                <FileText size={16} style={{ color: '#C8A97E' }} />
-                <span style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '0.9rem', fontWeight: 600, color: '#F0EDE8' }}>NovaTech_Employment_Agreement.pdf</span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 20, paddingBottom: 16, borderBottom: '1px solid var(--color-border)' }}>
+                <FileText size={16} style={{ color: 'var(--color-brand)' }} />
+                <span style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '0.9rem', fontWeight: 600, color: 'var(--color-text-primary)' }}>NovaTech_Employment_Agreement.pdf</span>
               </div>
 
               {/* Clause row 1 */}
               <div style={{ marginBottom: 16 }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
-                  <span style={{ fontSize: '0.88rem', fontWeight: 500, color: '#F0EDE8' }}>Intellectual Property Assignment</span>
+                  <span style={{ fontSize: '0.88rem', fontWeight: 500, color: 'var(--color-text-primary)' }}>Intellectual Property Assignment</span>
                   <span className="badge-critical">CRITICAL</span>
                 </div>
                 <div style={{ height: 8, borderRadius: 4, background: 'linear-gradient(90deg, rgba(154,148,144,0.15) 0%, rgba(154,148,144,0.05) 100%)', width: '85%' }} />
@@ -332,7 +362,7 @@ export default function LandingPage({ onEnter }) {
       {/* ═══════════════════════════════════════════════════════════════════
           SECTION 2 — THE PROBLEM
           ═══════════════════════════════════════════════════════════════════ */}
-      <section id="problem" style={{ background: '#111118', borderTop: '1px solid #22222E', borderBottom: '1px solid #22222E' }}>
+      <section id="problem" style={{ background: 'var(--color-elevated)', borderTop: '1px solid var(--color-border)', borderBottom: '1px solid var(--color-border)' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto', padding: '96px 24px' }}>
           <motion.h2
             className="landing-section-title font-display"
@@ -450,7 +480,7 @@ export default function LandingPage({ onEnter }) {
             fontFamily: "'Playfair Display', Georgia, serif",
             fontSize: '1.1rem',
             fontWeight: 600,
-            color: '#C8A97E',
+            color: 'var(--color-brand)',
             marginBottom: 24,
             letterSpacing: '-0.01em',
           }}>
@@ -464,7 +494,7 @@ export default function LandingPage({ onEnter }) {
               />
               <PolarAngleAxis
                 dataKey="axis"
-                tick={{ fill: "#9A9490", fontSize: 13, fontFamily: "DM Sans" }}
+                tick={{ fill: "var(--color-text-muted)", fontSize: 13, fontFamily: "Inter" }}
               />
               <PolarRadiusAxis
                 angle={90}
@@ -501,11 +531,11 @@ export default function LandingPage({ onEnter }) {
                 wrapperStyle={{
                   fontFamily: "DM Sans",
                   fontSize: 12,
-                  color: "#9A9490",
+                  color: "var(--color-text-muted)",
                   paddingTop: 20,
                 }}
                 formatter={(value) => (
-                  <span style={{ color: '#9A9490' }}>{value}</span>
+                  <span style={{ color: 'var(--color-text-muted)' }}>{value}</span>
                 )}
               />
             </RadarChart>
@@ -515,6 +545,11 @@ export default function LandingPage({ onEnter }) {
           </p>
         </motion.div>
       </section>
+
+      {/* ═══════════════════════════════════════════════════════════════════
+          SECTION 4.5 — ARCHITECTURE, BENCHMARKS, REDLINE PREVIEW & SKILL HUB
+          ═══════════════════════════════════════════════════════════════════ */}
+      <AgentShowcase />
 
       {/* ═══════════════════════════════════════════════════════════════════
           SECTION 5 — FINAL CTA

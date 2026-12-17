@@ -1,0 +1,24 @@
+name: Standard Signer-Protection Playbook
+rules:
+  - id: no_unilateral_amendment
+    category: unilateral_amendment
+    action: forbid
+    message: Counterparty must not reserve the right to unilaterally change pay, fees, or terms without written consent.
+  - id: no_non_compete
+    category: non_compete
+    action: forbid
+    message: Post-termination non-compete clauses restrict future work and are unacceptable.
+  - id: no_employee_surveillance
+    category: monitoring_surveillance
+    action: max_severity
+    max_severity: medium
+    message: Monitoring of personal devices or off-duty communications is unacceptable.
+  - id: cap_liability_or_indemnity
+    category: indemnity
+    action: max_severity
+    max_severity: medium
+    message: Uncapped or one-sided indemnification exposes the signer to unbounded liability.
+  - id: require_governing_law
+    category: governing_law
+    action: require
+    message: Contract should explicitly state a governing law.

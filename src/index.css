@@ -3,7 +3,7 @@
    ============================================ */
 
 /* Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 /* Tailwind Directives */
 @tailwind base;
@@ -29,8 +29,8 @@
 
   /* Fonts */
   --font-display: 'Playfair Display', Georgia, serif;
-  --font-body: 'DM Sans', system-ui, sans-serif;
-  --font-legal: 'EB Garamond', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-legal: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', Consolas, monospace;
 
   /* Spacing */
@@ -41,6 +41,76 @@
   --glow-brand-md: 0 0 16px rgba(200, 169, 126, 0.4), 0 0 40px rgba(200, 169, 126, 0.15);
   --glow-brand-lg: 0 0 24px rgba(200, 169, 126, 0.5), 0 0 60px rgba(200, 169, 126, 0.2);
   --glow-critical: 0 0 16px rgba(255, 59, 59, 0.4), 0 0 40px rgba(255, 59, 59, 0.15);
+}
+
+/* Light theme tokens (StitchMCP: LexGuard Light — #FAF8F4 neutral + #8C6A3E bronze-gold) */
+:root[data-theme="light"] {
+  --color-base: #FAF8F4;
+  --color-surface: #FFFFFF;
+  --color-elevated: #F1ECE3;
+  --color-border: #DFD8CC;
+  --color-brand: #8C6A3E;
+  --color-risk-critical: #D92D20;
+  --color-risk-high: #D97706;
+  --color-risk-medium: #B45309;
+  --color-risk-low: #059669;
+  --color-text-primary: #1A1815;
+  --color-text-muted: #5E584F;
+}
+
+[data-theme="light"] .bg-base-bg {
+  background-color: var(--color-base) !important;
+}
+
+[data-theme="light"] .surface-glass {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid var(--color-border) !important;
+  box-shadow: 0 4px 20px rgba(26, 24, 21, 0.06) !important;
+}
+
+[data-theme="light"] .text-gradient {
+  background: linear-gradient(135deg, #6E512B 0%, #9E7B4F 50%, #6E512B 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+[data-theme="light"] .text-white,
+[data-theme="light"] .text-white\/95,
+[data-theme="light"] .text-white\/90,
+[data-theme="light"] .text-white\/85,
+[data-theme="light"] .text-white\/80,
+[data-theme="light"] .text-\[\#F0EDE8\] {
+  color: var(--color-text-primary) !important;
+}
+
+[data-theme="light"] .text-\[\#9A9490\],
+[data-theme="light"] .text-\[\#C4C0BA\],
+[data-theme="light"] .text-\[\#D2CEC8\] {
+  color: var(--color-text-muted) !important;
+}
+
+[data-theme="light"] .text-\[\#C8A97E\] {
+  color: var(--color-brand) !important;
+}
+
+[data-theme="light"] .border-\[\#22222E\] {
+  border-color: var(--color-border) !important;
+}
+
+[data-theme="light"] .bg-\[\#0A0A0F\]\/60,
+[data-theme="light"] .bg-\[\#0A0A0F\]\/50,
+[data-theme="light"] .bg-\[\#0A0A0F\]\/40 {
+  background-color: var(--color-elevated) !important;
+}
+
+[data-theme="light"] .bg-\[\#22222E\] {
+  background-color: var(--color-elevated) !important;
+}
+
+[data-theme="light"] .bg-grid {
+  background-image: linear-gradient(to right, rgba(26, 24, 21, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(26, 24, 21, 0.04) 1px, transparent 1px) !important;
 }
 
 /* ============================================
@@ -389,8 +459,8 @@
 
 /* ── Section (shared) ── */
 .landing-section {
-  padding: 100px 24px 120px;
-  max-width: 1100px;
+  padding: 88px 32px 104px;
+  max-width: 1520px;
   margin: 0 auto;
 }
 
@@ -490,10 +560,10 @@
 
 /* ── Radar Chart Wrapper ── */
 .landing-radar-wrap {
-  max-width: 680px;
+  max-width: 960px;
   margin: 0 auto;
-  background: rgba(17, 17, 24, 0.6);
-  border: 1px solid rgba(200, 169, 126, 0.12);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 16px;
   padding: 32px 24px 24px;
 }

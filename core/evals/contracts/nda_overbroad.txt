@@ -1,0 +1,11 @@
+NON-DISCLOSURE AND NON-SOLICITATION AGREEMENT
+
+This Agreement is between Apex Ventures ("Discloser") and Candidate ("Recipient").
+
+1. Confidentiality. Recipient shall keep all information disclosed by Discloser strictly confidential in perpetuity, including information already known to Recipient.
+
+2. Non-Solicitation. For five (5) years after any discussions end, Recipient shall not solicit or hire any employee, contractor, or portfolio company of Discloser.
+
+3. Liquidated Damages. Any breach of this Agreement entitles Discloser to $100,000 in liquidated damages per occurrence without proof of actual harm.
+
+4. Governing Law and Venue. Governed by Delaware law; all disputes must be litigated exclusively in Wilmington, Delaware.

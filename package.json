@@ -5,13 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:all": "powershell -ExecutionPolicy Bypass -File scripts/dev.ps1",
     "test": "vitest run",
     "build": "vite build",
     "preview": "vite preview",
     "deploy": "vite build && firebase deploy"
   },
   "dependencies": {
-    "@google/generative-ai": "^0.24.1",
     "@radix-ui/react-progress": "^1.1.0",
     "@radix-ui/react-separator": "^1.1.0",
     "@radix-ui/react-tabs": "^1.1.2",

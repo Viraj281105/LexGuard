@@ -10,7 +10,7 @@ import { DEMO_RESULT } from '../constants/demo.js';
 // -----------------------------------------------------------------------------
 
 /**
- * @typedef {'landing'|'idle'|'uploading'|'analyzing'|'complete'|'error'|'demo'} AppState
+ * @typedef {'landing'|'idle'|'uploading'|'analyzing'|'complete'|'error'} AppState
  * Frozen enum of all valid application states in the LexGuard workflow.
  */
 export const AppStates = Object.freeze({
@@ -20,7 +20,6 @@ export const AppStates = Object.freeze({
   ANALYZING: 'analyzing',
   COMPLETE: 'complete',
   ERROR: 'error',
-  DEMO: 'demo',
 });
 
 // -----------------------------------------------------------------------------

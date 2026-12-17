@@ -63,7 +63,7 @@ function SectionLabel({ children }) {
  *   instead of formal legal analysis.
  * @returns {React.ReactElement|null}
  */
-export default function ClauseCard({ clause, isPlainEnglish = false }) {
+export default function ClauseCard({ clause, isPlainEnglish = false, onLocate }) {
   const [courtroomTab, setCourtroomTab] = useState("prosecution");
   const [ttsState, setTtsState] = useState("idle");
   const audioRef = useRef(null);
@@ -73,6 +73,7 @@ export default function ClauseCard({ clause, isPlainEnglish = false }) {
   useEffect(() => {
     return () => {
       try { sourceRef.current?.stop(); } catch {}
+      try { window.speechSynthesis?.cancel(); } catch {}
       try {
         if (audioRef.current && audioRef.current.state !== "closed") {
           audioRef.current.close();
@@ -97,69 +98,65 @@ export default function ClauseCard({ clause, isPlainEnglish = false }) {
   } = clause;
 
   // ── TTS Handler ──
-  // This handler manages a 3-state lifecycle: idle → loading → playing.
-  // It calls the Google Cloud Text-to-Speech REST API with the prosecution
-  // argument text, receives base64-encoded MP3 audio, decodes it into a
-  // raw ArrayBuffer, then plays it through the Web Audio API.
-  // The audioRef and sourceRef are used for cleanup on unmount.
+  // Tries the backend /v1/tts proxy first, and falls back to the browser's
+  // built-in SpeechSynthesis API so audio works 100% locally with no extra keys.
   const handleTTS = async () => {
-    // If already playing, stop the current audio source and reset to idle
     if (ttsState === "playing") {
       try { sourceRef.current?.stop(); } catch {}
+      try { window.speechSynthesis?.cancel(); } catch {}
       setTtsState("idle");
       return;
     }
-
-    // Guard against double-clicks while audio is loading
     if (ttsState === "loading") return;
-
     setTtsState("loading");
 
-    try {
-      // Step 1: Call Google Cloud TTS REST API with Neural2-D male voice
-      const ttsUrl = `https://texttospeech.googleapis.com/v1/text:synthesize?key=${import.meta.env.VITE_GOOGLE_TTS_KEY}`;
+    const playBrowserTTS = () => {
+      if (typeof window === "undefined" || !window.speechSynthesis) {
+        setTtsState("idle");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(courtroom.prosecution);
+      utter.rate = 0.95;
+      utter.onend = () => setTtsState("idle");
+      utter.onerror = () => setTtsState("idle");
+      setTtsState("playing");
+      window.speechSynthesis.speak(utter);
+    };
 
-      const res = await fetch(ttsUrl, {
+    try {
+      const apiUrl = (import.meta.env.VITE_API_URL || "http://localhost:18473").replace(/\/$/, "");
+      const apiKey = import.meta.env.VITE_API_KEY || "";
+      const res = await fetch(`${apiUrl}/v1/tts`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          input: { text: courtroom.prosecution },
-          voice: { languageCode: "en-US", name: "en-US-Neural2-D", ssmlGender: "MALE" },
-          audioConfig: { audioEncoding: "MP3", pitch: -2, speakingRate: 0.9 },
-        }),
+        headers: { "Content-Type": "application/json", ...(apiKey ? { "X-API-Key": apiKey } : {}) },
+        body: JSON.stringify({ text: courtroom.prosecution }),
       });
 
-      if (!res.ok) throw new Error("TTS request failed");
+      if (!res.ok) {
+        playBrowserTTS();
+        return;
+      }
 
-      // Step 2: Extract the base64-encoded audio from the JSON response
       const data = await res.json();
-      const audioContent = data.audioContent;
-
-      // Step 3: Decode base64 string → binary → Uint8Array → ArrayBuffer
-      const binaryStr = atob(audioContent);
+      const binaryStr = atob(data.audioContent || "");
       const bytes = new Uint8Array(binaryStr.length);
       for (let i = 0; i < binaryStr.length; i++) {
         bytes[i] = binaryStr.charCodeAt(i);
       }
-      const arrayBuffer = bytes.buffer;
-
-      // Step 4: Create a new AudioContext and decode the MP3 ArrayBuffer
       const ctx = new AudioContext();
       audioRef.current = ctx;
-
-      // Step 5: Play the decoded audio buffer through the Web Audio API
-      ctx.decodeAudioData(arrayBuffer, (decodedBuffer) => {
+      ctx.decodeAudioData(bytes.buffer, (decodedBuffer) => {
         const source = ctx.createBufferSource();
         source.buffer = decodedBuffer;
         source.connect(ctx.destination);
         sourceRef.current = source;
-        source.onended = () => setTtsState("idle"); // auto-reset when audio ends
+        source.onended = () => setTtsState("idle");
         source.start();
         setTtsState("playing");
       });
     } catch {
-      // Any failure (network, decoding, playback) silently resets to idle
-      setTtsState("idle");
+      playBrowserTTS();
     }
   };
 
@@ -181,7 +178,7 @@ export default function ClauseCard({ clause, isPlainEnglish = false }) {
           ================================================================ */}
       <div className="px-6 pt-5 pb-4 border-b border-[#22222E]">
         <div className="flex items-start justify-between gap-4">
-          <h3 className="font-serif text-lg text-white font-medium leading-snug">
+          <h3 className="text-xl text-white font-semibold leading-snug">
             {title}
           </h3>
           <span className={clsx("flex-shrink-0 mt-0.5", badgeClass(severity))}>
@@ -190,15 +187,15 @@ export default function ClauseCard({ clause, isPlainEnglish = false }) {
         </div>
 
         <div className="flex items-center gap-2 mt-2.5">
-          <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-[#22222E] text-[#9A9490] font-medium">
+          <span className="text-xs px-3 py-1 rounded-full bg-[#22222E] text-[#D2CEC8] font-medium">
             {category}
           </span>
           {isIndustryStandard ? (
-            <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-[#00C851]/10 text-[#00C851] font-medium">
+            <span className="text-xs px-3 py-1 rounded-full bg-[#00C851]/10 text-[#00C851] font-medium">
               Industry Standard
             </span>
           ) : (
-            <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-[#FF3B3B]/10 text-[#FF3B3B] font-medium">
+            <span className="text-xs px-3 py-1 rounded-full bg-[#FF3B3B]/10 text-[#FF3B3B] font-medium">
               Non-Standard
             </span>
           )}
@@ -209,9 +206,23 @@ export default function ClauseCard({ clause, isPlainEnglish = false }) {
           SECTION 2 — Original Clause Text
           ================================================================ */}
       <div role="region" aria-label="Original clause text" className="px-6 py-4 border-b border-[#22222E]">
-        <SectionLabel>Original Clause</SectionLabel>
-        <div className="border-l-2 border-[#C8A97E]/40 bg-[#0A0A0F]/60 rounded-r-lg px-4 py-3">
-          <p className="text-sm italic text-[#9A9490] leading-relaxed" style={{ fontFamily: "var(--font-legal)" }}>
+        <div className="flex items-center justify-between mb-2">
+          <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#9A9490]">Original Clause</span>
+          {onLocate && (
+            <button
+              type="button"
+              onClick={() => onLocate(originalText)}
+              className="text-xs font-medium text-[#C8A97E] hover:underline"
+            >
+              View in Contract
+            </button>
+          )}
+        </div>
+        <div
+          className="border-l-2 border-[#C8A97E]/50 rounded-r-lg px-4 py-3.5"
+          style={{ background: "var(--color-elevated)" }}
+        >
+          <p className="text-base leading-relaxed" style={{ color: "var(--color-text-primary)" }}>
             {originalText}
           </p>
         </div>
@@ -232,7 +243,7 @@ export default function ClauseCard({ clause, isPlainEnglish = false }) {
             <SectionLabel>
               {isPlainEnglish ? "Plain English" : "Legal Analysis"}
             </SectionLabel>
-            <p className="text-sm text-white/90 leading-relaxed">
+            <p className="text-base text-white/95 leading-relaxed">
               {isPlainEnglish ? plainEnglish : legalExplanation}
             </p>
           </motion.div>
@@ -256,7 +267,7 @@ export default function ClauseCard({ clause, isPlainEnglish = false }) {
                 aria-controls={`courtroom-tabpanel-${clause.id}`}
                 onClick={() => setCourtroomTab(tab.key)}
                 className={clsx(
-                  "flex-1 pb-2 text-xs font-semibold tracking-wide transition-colors",
+                  "flex-1 pb-2.5 text-sm font-semibold tracking-wide transition-colors",
                   courtroomTab === tab.key
                     ? "text-[#C8A97E] border-b-2 border-[#C8A97E]"
                     : "text-[#9A9490] hover:text-white"
@@ -277,11 +288,11 @@ export default function ClauseCard({ clause, isPlainEnglish = false }) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.2 }}
-              className={clsx("rounded-lg px-4 py-3", TAB_TINT[courtroomTab])}
+              className={clsx("rounded-lg px-4 py-3.5", TAB_TINT[courtroomTab])}
             >
               {courtroomTab === "prosecution" ? (
                 <div className="relative">
-                  <p className="text-sm leading-relaxed text-white/85 pr-8">
+                  <p className="text-base leading-relaxed text-white/90 pr-8">
                     {courtroom.prosecution}
                   </p>
                   <button
@@ -302,7 +313,7 @@ export default function ClauseCard({ clause, isPlainEnglish = false }) {
                   </button>
                 </div>
               ) : (
-                <p className="text-sm leading-relaxed text-white/85">
+                <p className="text-base leading-relaxed text-white/90">
                   {courtroom[courtroomTab]}
                 </p>
               )}
@@ -327,12 +338,12 @@ export default function ClauseCard({ clause, isPlainEnglish = false }) {
                 className="bg-[#0A0A0F]/50 rounded-lg px-4 py-3"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <p className="text-sm text-white/90">{c.scenario}</p>
+                  <p className="text-base text-white/95">{c.scenario}</p>
                   <span className={clsx("flex-shrink-0 mt-0.5", badgeClass(c.severity))}>
                     {c.severity}
                   </span>
                 </div>
-                <p className="text-xs italic text-[#9A9490] mt-1.5 leading-relaxed">
+                <p className="text-sm text-[#C4C0BA] mt-2 leading-relaxed">
                   {c.outcome}
                 </p>
               </motion.div>
@@ -351,11 +362,11 @@ export default function ClauseCard({ clause, isPlainEnglish = false }) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-1">
             {/* Their Clause */}
             <div>
-              <p className="text-[10px] uppercase tracking-widest text-[#FF3B3B]/80 font-semibold mb-1.5">
+              <p className="text-xs uppercase tracking-widest text-[#FF3B3B]/90 font-semibold mb-1.5">
                 Their Clause
               </p>
-              <div className="border-l-2 border-[#FF3B3B]/40 bg-[#FF3B3B]/[0.04] rounded-r-lg px-3 py-2.5">
-                <p className="text-xs text-white/80 leading-relaxed">
+              <div className="border-l-2 border-[#FF3B3B]/40 bg-[#FF3B3B]/[0.04] rounded-r-lg px-3.5 py-3">
+                <p className="text-sm text-white/90 leading-relaxed">
                   {negotiationPunch.original}
                 </p>
               </div>
@@ -363,11 +374,11 @@ export default function ClauseCard({ clause, isPlainEnglish = false }) {
 
             {/* Your Counter */}
             <div>
-              <p className="text-[10px] uppercase tracking-widest text-[#00C851]/80 font-semibold mb-1.5">
+              <p className="text-xs uppercase tracking-widest text-[#00C851]/90 font-semibold mb-1.5">
                 Your Counter
               </p>
-              <div className="border-l-2 border-[#00C851]/40 bg-[#00C851]/[0.04] rounded-r-lg px-3 py-2.5">
-                <p className="text-xs text-white/80 leading-relaxed">
+              <div className="border-l-2 border-[#00C851]/40 bg-[#00C851]/[0.04] rounded-r-lg px-3.5 py-3">
+                <p className="text-sm text-white/90 leading-relaxed">
                   {negotiationPunch.suggested}
                 </p>
               </div>
@@ -376,10 +387,10 @@ export default function ClauseCard({ clause, isPlainEnglish = false }) {
 
           {/* Reasoning */}
           <div className="mt-3">
-            <p className="text-[10px] uppercase tracking-widest text-[#9A9490] font-semibold mb-1">
+            <p className="text-xs uppercase tracking-widest text-[#9A9490] font-semibold mb-1">
               Why This Works
             </p>
-            <p className="text-xs italic text-[#9A9490] leading-relaxed">
+            <p className="text-sm text-[#C4C0BA] leading-relaxed">
               {negotiationPunch.reasoning}
             </p>
           </div>

@@ -1,0 +1,13 @@
+INDEPENDENT CONTRACTOR AGREEMENT
+
+This Agreement is entered into between Apex Media Group ("Client") and Jordan Lee ("Contractor").
+
+1. Payment Terms. Client shall pay Contractor undisputed invoices within ninety (90) days after Client receives payment from its end customer ("pay-when-paid"). If Client's end customer fails to pay Client, Client has no obligation to pay Contractor.
+
+2. Intellectual Property. Contractor irrevocably assigns to Client all right, title, and interest in all deliverables as well as any pre-existing tools, libraries, or methodologies incorporated into or used to create the deliverables.
+
+3. Termination. Client may terminate this Agreement immediately at any time for convenience without prior notice and shall have no obligation to pay for work in progress or partially completed milestones.
+
+4. Non-Solicitation. For three (3) years following termination, Contractor shall not directly or indirectly solicit or provide services to any client, prospect, or vendor of Client.
+
+5. Indemnification. Contractor shall indemnify Client against all losses, claims, and legal fees arising out of Contractor's services without any cap on liability.
