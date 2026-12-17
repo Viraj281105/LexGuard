@@ -2,13 +2,14 @@
 name: contract-risk-review
 description: Reviews a contract from the signer's side. Finds risky clauses, scores contract risk, simulates consequences, and drafts counter-clauses plus a plain-English version. Use when the user pastes or uploads an employment agreement, NDA, freelance or vendor contract, lease, subscription, or terms of service and asks "is this safe to sign", "what's risky here", "review this contract", or wants negotiation language. Not legal advice.
 version: 1.0.0
+author: Viraj281105
 license: MIT
 ---
 
 # Contract Risk Review
 
 Adversarial contract review from the point of view of the person signing. Based on the LexGuard
-seven-stage method. This is an informational analysis, not legal advice.
+seven-stage method (full backend and MCP version: https://github.com/Viraj281105/LexGuard). This is an informational analysis, not legal advice.
 
 ## Ground rules
 
