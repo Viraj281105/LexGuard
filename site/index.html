@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>contract-risk-review: a skill that reads contracts from your side</title>
+<meta name="description" content="A free agent skill that reviews contracts from the signer's side: risky clauses, a risk score, counter-clauses and plain English. Not legal advice.">
+<style>
+:root{--bg:#07070c;--card:#12121b;--ink:#f3efe8;--mut:#aaa49d;--line:#2a2a3a;--gold:#d9b985;--crit:#ff4d5e;--high:#ff9f43;--ok:#3ddc84}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;margin:0 0 12px}
+h2{font-size:clamp(1.9rem,6vw,3.4rem)}
+p{margin:0 0 14px}
+a{color:var(--gold)}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+.gold{background:linear-gradient(90deg,#f7e2b8,#d9b985,#ff4d5e,#d9b985,#f7e2b8);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:-300% 0}}
+#bar{position:fixed;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--gold),var(--crit));transform-origin:0 50%;transform:scaleX(0);z-index:9}
+#glow{position:fixed;inset:-20vmax;z-index:-1;pointer-events:none;background:radial-gradient(circle at 25% 30%,rgba(217,185,133,.16),transparent 35%),radial-gradient(circle at 75% 70%,rgba(255,77,94,.14),transparent 35%);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(6vmax,-5vmax) rotate(12deg)}}
+
+/* hero */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:60px 20px;perspective:900px}
+.hero h1{font-size:clamp(2.6rem,9vw,6rem)}
+.hero h1 span.w{display:inline-block;animation:slam .8s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--i)*.11s)}
+@keyframes slam{from{opacity:0;transform:translateY(60px) rotateX(-90deg) scale(1.6);filter:blur(8px)}}
+.lead{font-size:1.2rem;color:var(--mut);max-width:620px}
+.btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:22px}
+.btn{padding:13px 24px;border:1px solid var(--gold);border-radius:40px;text-decoration:none;font-weight:700;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 10px 34px rgba(217,185,133,.35)}
+.btn.main{background:var(--gold);color:#14100a}
+.cue{margin-top:46px;color:var(--mut);animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(10px)}}
+
+/* marquee */
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:#0c0c13;transform:rotate(-2deg) scale(1.03);padding:12px 0}
+.marquee div{display:flex;gap:44px;width:max-content;animation:slide 22s linear infinite;font:700 1.3rem Georgia,serif;color:var(--gold);white-space:nowrap}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* pinned story */
+.story{height:520vh;position:relative}
+.pin{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;max-width:1040px;margin:0 auto;padding:20px;perspective:1100px}
+.paper{position:relative;background:#f4efe4;color:#23202a;border-radius:10px;padding:26px 24px;font:.92rem/1.55 Georgia,serif;box-shadow:0 40px 90px rgba(0,0,0,.6);transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.9,.3,1.2)}
+.paper h3{font-size:1.05rem;text-align:center;letter-spacing:.12em}
+.paper p{border-radius:4px;padding:3px 6px;margin:0 0 8px;transition:background .35s,transform .35s,box-shadow .35s}
+.paper p.hit{background:#ffd3d6;box-shadow:inset 4px 0 0 #d1202f;transform:translateX(10px) scale(1.04)}
+.paper p.fix{background:#cdf3da;box-shadow:inset 4px 0 0 #148a45}
+.scan{position:absolute;left:0;right:0;height:60px;top:0;background:linear-gradient(transparent,rgba(255,77,94,.35),transparent);opacity:0;pointer-events:none}
+.paper.scanning .scan{opacity:1;animation:scan 1.5s ease-in-out infinite alternate}
+@keyframes scan{to{top:calc(100% - 60px)}}
+.stamp{position:absolute;right:8px;bottom:12px;border:5px double var(--crit);color:var(--crit);font:900 1.4rem system-ui;padding:6px 14px;transform:rotate(-14deg) scale(4);opacity:0;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s;text-transform:uppercase;background:rgba(244,239,228,.9)}
+.stamp.on{transform:rotate(-14deg) scale(1);opacity:1}
+.steps{position:relative;min-height:300px}
+.step{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(60px) rotateX(-40deg);transition:opacity .4s,transform .5s cubic-bezier(.2,.9,.3,1.2);pointer-events:none}
+.step.on{opacity:1;transform:none;pointer-events:auto}
+.num{font:900 4.5rem/1 Georgia,serif;color:transparent;-webkit-text-stroke:1.5px var(--gold)}
+.score{font:900 4rem/1 Georgia,serif;font-variant-numeric:tabular-nums;margin-top:10px}
+.score small{font-size:1rem;color:var(--mut);font-family:system-ui}
+
+/* reveals */
+section.pad{padding:110px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;perspective:1000px}
+.card{background:linear-gradient(160deg,#171724,#0e0e16);border:1px solid var(--line);border-radius:18px;padding:24px;transform-style:preserve-3d;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{border-color:var(--gold);box-shadow:0 24px 60px rgba(217,185,133,.18)}
+.card b{font-size:2.2rem;display:block;animation:wiggle 3s ease-in-out infinite}
+@keyframes wiggle{0%,86%,100%{transform:none}90%{transform:rotate(-14deg) scale(1.2)}95%{transform:rotate(12deg)}}
+.js .rv{opacity:0;transform:var(--from,translateY(80px) rotateX(35deg) scale(.85));transition:opacity .7s,transform .8s cubic-bezier(.2,.9,.25,1.25);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.left{--from:translateX(-120px) rotate(-8deg)}
+.right{--from:translateX(120px) rotate(8deg)}
+.spin{--from:scale(.3) rotate(-25deg)}
+pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;overflow-x:auto;font-size:1rem}
+.type{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;border-right:2px solid var(--gold);max-width:0}
+.in .type{animation:type 2s steps(30) .4s forwards,blink .8s step-end infinite}
+@keyframes type{to{max-width:30ch}}
+@keyframes blink{50%{border-color:transparent}}
+li{margin-bottom:8px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:.9rem;padding:30px 0 50px}
+
+@media (max-width:760px){
+  .pin{grid-template-columns:1fr;grid-template-rows:auto auto;gap:18px;align-content:center;padding:12px}
+  .paper{font-size:.7rem;line-height:1.4;padding:14px}
+  .steps{min-height:270px;font-size:.95rem}.step{justify-content:flex-start}
+  .num{font-size:2.4rem}.score{font-size:2.6rem}.step h3{font-size:1.2rem}
+}
+/* No-motion and no-JS: everything is laid out flat and readable */
+html:not(.js) .story{height:auto}
+html:not(.js) .pin{position:static;height:auto}
+html:not(.js) .steps{min-height:0}
+html:not(.js) .step{position:static;opacity:1;transform:none;margin-bottom:30px}
+html:not(.js) .type{max-width:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.type{max-width:none;white-space:normal;border:0}}
+</style>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window)document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div id="bar" aria-hidden="true"></div>
+<div id="glow" aria-hidden="true"></div>
+
+<header class="hero">
+  <p><code>contract-risk-review</code> · free · MIT · by Viraj281105</p>
+  <h1><span class="w" style="--i:0">Read</span> <span class="w" style="--i:1">the</span> <span class="w" style="--i:2">contract</span><br><span class="w gold" style="--i:4">before it reads you.</span></h1>
+  <p class="lead">Fine print is where the traps live. This agent skill kicks the door in from <em>your</em> side of the table: it hunts the clauses that can hurt you, says what they mean in plain English and drafts what to demand instead.</p>
+  <div class="btns">
+    <a class="btn main" href="contract-risk-review.zip">Download the skill (.zip)</a>
+    <a class="btn" href="https://github.com/Viraj281105/LexGuard/tree/main/skills/contract-risk-review">View the source</a>
+  </div>
+  <div class="cue" aria-hidden="true">scroll to put a contract on trial ↓</div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>NON-COMPETES ✦ IP GRABS ✦ SILENT RENEWALS ✦ SURPRISE FEES ✦ GAG CLAUSES ✦ DEVICE SPYING ✦ FORCED ARBITRATION ✦</span>
+  <span>NON-COMPETES ✦ IP GRABS ✦ SILENT RENEWALS ✦ SURPRISE FEES ✦ GAG CLAUSES ✦ DEVICE SPYING ✦ FORCED ARBITRATION ✦</span>
+</div></div>
+
+<main>
+<section class="story" aria-label="How a review works, using a fictional employment agreement">
+  <div class="pin">
+    <div class="paper">
+      <div class="scan" aria-hidden="true"></div>
+      <h3>EMPLOYMENT AGREEMENT</h3>
+      <p>1. You join as Senior Software Engineer.</p>
+      <p data-c>4. Inventions are ours, "regardless of whether such Inventions are conceived or developed on Employee's personal time".</p>
+      <p data-c>5. No tech job anywhere in the United States for 24 months after you leave.</p>
+      <p data-c>7. We may monitor personal accounts used on our network.</p>
+      <p data-c>10. Criticise us, ever, and owe $50,000 per incident.</p>
+      <p>11. Delaware law governs.</p>
+      <div class="stamp" aria-hidden="true">Do not sign</div>
+    </div>
+    <div class="steps">
+      <div class="step on"><span class="num">01</span><h3>It looks normal.</h3><p>A tidy offer letter from a fictional company. Nothing screams danger. That is the point.</p></div>
+      <div class="step"><span class="num">02</span><h3>The scanner wakes up.</h3><p>Every obligation is pulled out, sorted into a category and weighed from the signer's side, with a confidence level.</p></div>
+      <div class="step"><span class="num">03</span><h3>Traps light up.</h3><p>Your weekend app. Your next job. Your private messages. Your right to speak. Each gets prosecution, defense, verdict and three illustrative scenarios.</p></div>
+      <div class="step"><span class="num">04</span><h3>The score crashes.</h3><p>Critical clauses drag contract health down by a fixed formula.</p><div class="score" style="color:var(--crit)"><span id="score">99</span><small> / 99 health</small></div></div>
+      <div class="step"><span class="num">05</span><h3>You push back.</h3><p>For serious clauses you get replacement wording: <em>the company owns only inventions that relate to its business or come from your work for it.</em></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad"><div class="wrap">
+  <h2 class="rv spin">Your <span class="gold">arsenal</span></h2>
+  <div class="grid">
+    <div class="card rv left"><b aria-hidden="true">🔬</b><h3>X-ray every clause</h3><p>Critical, high, medium or low, with a category and how sure the review is.</p></div>
+    <div class="card rv" style="--d:.1s"><b aria-hidden="true">🌡️</b><h3>Five danger gauges</h3><p>Money, privacy, power, exit freedom and ownership of your ideas.</p></div>
+    <div class="card rv right" style="--d:.2s"><b aria-hidden="true">⚖️</b><h3>A courtroom in your chat</h3><p>Prosecution attacks, defense explains, a verdict says accept, negotiate or refuse.</p></div>
+    <div class="card rv left"><b aria-hidden="true">🔮</b><h3>Disaster previews</h3><p>Three illustrative ways a bad clause could play out, before it does.</p></div>
+    <div class="card rv" style="--d:.1s"><b aria-hidden="true">🥊</b><h3>Counter-punches</h3><p>The problem wording quoted, a fairer replacement and why it is reasonable.</p></div>
+    <div class="card rv right" style="--d:.2s"><b aria-hidden="true">🕳️</b><h3>Finds what is missing</h3><p>The protections a contract like yours would normally have, and doesn't.</p></div>
+  </div>
+</div></section>
+
+<section class="pad"><div class="wrap rv">
+  <h2>Three moves to <span class="gold">install</span></h2>
+  <ol>
+    <li>Download and unzip the skill. It suits employment agreements, NDAs, freelance and vendor contracts, leases, subscriptions and terms of service.</li>
+    <li>For Claude Code, copy the <code>contract-risk-review</code> folder into <code>~/.claude/skills/</code>. For an app that accepts skill uploads, upload the zip.</li>
+    <li>Paste or attach a contract and ask:</li>
+  </ol>
+  <pre><span class="type">Is this contract safe to sign?</span></pre>
+  <p>No API key, server or install step beyond the folder itself.</p>
+</div></section>
+
+<section class="pad"><div class="wrap">
+  <h2 class="rv spin">The honest <span class="gold">fine print</span></h2>
+  <ul class="rv">
+    <li><strong>This is not legal advice.</strong> For significant money, IP or career impact, ask a licensed attorney in your jurisdiction.</li>
+    <li>Ratings are a model's judgment and can differ between runs.</li>
+    <li>Quotes are instructed to be exact, but nothing verifies them automatically. Check them against your document.</li>
+    <li>Scenario amounts are illustrative estimates, not predictions.</li>
+    <li>Scanned or incomplete documents reduce accuracy.</li>
+  </ul>
+  <p class="rv">Need more than a skill? The <a href="https://github.com/Viraj281105/LexGuard">LexGuard repository</a> has a backend, CLI and MCP server with quote verification, policy playbooks and contract comparison.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">MIT licensed. The contract you review is handled by whichever AI app you run the skill in, under that app's privacy terms.</div></footer>
+
+<script>
+(function(){
+  var root=document.documentElement,bar=document.getElementById('bar');
+  function progress(){var max=root.scrollHeight-innerHeight;bar.style.transform='scaleX('+(max>0?scrollY/max:0)+')'}
+  addEventListener('scroll',progress,{passive:true});
+  if(!root.classList.contains('js')){return}
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+
+  var story=document.querySelector('.story'),paper=document.querySelector('.paper'),steps=document.querySelectorAll('.step'),
+      traps=document.querySelectorAll('[data-c]'),stamp=document.querySelector('.stamp'),score=document.getElementById('score'),ticking=false;
+  var poses=['rotateY(18deg) rotateX(6deg) rotate(-3deg)','rotateY(0deg) scale(1.02)','rotateY(-12deg) rotate(2deg) scale(1.05)','rotateX(16deg) rotate(-4deg) scale(.95)','none'];
+  function update(){
+    ticking=false;
+    var r=story.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
+    var s=Math.min(4,Math.floor(p*5)),local=p*5-s;
+    steps.forEach(function(el,i){el.classList.toggle('on',i===s)});
+    paper.style.transform=poses[s];
+    paper.classList.toggle('scanning',s===1);
+    traps.forEach(function(el,i){
+      var lit=s>2||(s===2&&local>i*.2);
+      el.classList.toggle('hit',lit&&!(s===4&&i===0));
+      el.classList.toggle('fix',s===4&&i===0);
+    });
+    traps[0].textContent=s===4?"4. Ours only if it relates to our business or comes from your work for us.":
+      "4. Inventions are ours, \"regardless of whether such Inventions are conceived or developed on Employee's personal time\".";
+    stamp.classList.toggle('on',s===3);
+    score.textContent=s<3?99:s>3?19:Math.round(99-80*Math.min(1,local*1.5));
+  }
+  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
+  addEventListener('resize',update);
+  update();
+
+  document.querySelectorAll('.card').forEach(function(c){
+    c.addEventListener('pointermove',function(e){
+      var b=c.getBoundingClientRect();
+      c.style.transform='rotateY('+((e.clientX-b.left)/b.width-.5)*16+'deg) rotateX('+(.5-(e.clientY-b.top)/b.height)*16+'deg) translateZ(20px)';
+    });
+    c.addEventListener('pointerleave',function(){c.style.transform=''});
+  });
+})();
+</script>
+</body>
+</html>
