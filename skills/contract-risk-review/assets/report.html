@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>LexGuard: contract war room</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iMTAyNCIgaGVpZ2h0PSIxMDI0IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkxleEd1YXJkIGxvZ28iPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJlZGdlIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2U2YzU4ZSIvPjxzdG9wIG9mZnNldD0iLjU1IiBzdG9wLWNvbG9yPSIjZmYzZDU3Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOWI2YmZmIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJiZyIgY3g9Ii41IiBjeT0iLjM1IiByPSIuOCI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzFkMTgzMyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA2MDYwYyIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9InVybCgjYmcpIi8+CiAgPHBhdGggZD0iTTI1NiA1NCBMNDI4IDExOCBWMjUwIEM0MjggMzUyIDM1NiA0MjQgMjU2IDQ2MCBDMTU2IDQyNCA4NCAzNTIgODQgMjUwIFYxMTggWiIgZmlsbD0iIzExMTExZCIgc3Ryb2tlPSJ1cmwoI2VkZ2UpIiBzdHJva2Utd2lkdGg9IjIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPGcgc3Ryb2tlPSIjZjRmMGU5IiBzdHJva2Utd2lkdGg9IjE4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiPgogICAgPHBhdGggZD0iTTI1NiAxNTAgVjM1MiIvPgogICAgPHBhdGggZD0iTTIwNCAzNTYgSDMwOCIvPgogICAgPHBhdGggZD0iTTE1MiAxODQgSDM2MCIvPgogICAgPHBhdGggZD0iTTE2MCAxODggTDEyOCAyNjYgTTE2MCAxODggTDE5MiAyNjYiLz4KICAgIDxwYXRoIGQ9Ik0zNTIgMTg4IEwzMjAgMjY2IE0zNTIgMTg4IEwzODQgMjY2Ii8+CiAgPC9nPgogIDxwYXRoIGQ9Ik0xMjIgMjY2IEgxOTggQzE5NCAyOTIgMTc4IDMwNCAxNjAgMzA0IEMxNDIgMzA0IDEyNiAyOTIgMTIyIDI2NiBaIiBmaWxsPSIjM2RkYzg0Ii8+CiAgPHBhdGggZD0iTTMxNCAyNjYgSDM5MCBDMzg2IDI5MiAzNzAgMzA0IDM1MiAzMDQgQzMzNCAzMDQgMzE4IDI5MiAzMTQgMjY2IFoiIGZpbGw9IiNmZjNkNTciLz4KICA8Y2lyY2xlIGN4PSIyNTYiIGN5PSIxNTAiIHI9IjIwIiBmaWxsPSIjZTZjNThlIi8+Cjwvc3ZnPgo=">
 <style>
 :root{--bg:#06060c;--card:rgba(20,20,32,.8);--ink:#f4f0e9;--mut:#aaa5b3;--line:#2c2c44;--gold:#e6c58e;--critical:#ff3d57;--high:#ff9f43;--medium:#ffd93d;--low:#3ddc84;--cyan:#4cc9f0;--violet:#9b6bff}
 *{box-sizing:border-box}
@@ -30,10 +31,11 @@ button[aria-pressed=true],.main{background:linear-gradient(100deg,#f7e2b8,#e6c58
 .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
 section{padding:60px 0;scroll-margin-top:60px}
 nav{position:sticky;top:0;z-index:20;background:rgba(6,6,12,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding-top:9px;padding-bottom:9px;white-space:nowrap}
+nav .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding-top:9px;padding-bottom:9px;white-space:nowrap;scrollbar-width:none}
 nav a{color:var(--mut);text-decoration:none;padding:5px 9px}
 nav a:hover{color:var(--gold)}
 .logo{font:800 1.15rem Georgia,serif;margin-right:10px}
+.logo img{vertical-align:-8px;margin-right:8px}
 .spacer{margin-left:auto}
 .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
 .tilt{transition:transform .2s,border-color .2s,box-shadow .2s;transform-style:preserve-3d}
@@ -131,7 +133,7 @@ footer{color:var(--mut);font-size:.9rem;border-top:1px solid var(--line);padding
 <div id="boot" role="status"><div>SCANNING FINE PRINT</div><div class="track"><div class="fill" id="bootfill"></div></div><div id="boottext">initialising…</div></div>
 <div id="bar" aria-hidden="true"></div><canvas id="fx" aria-hidden="true"></canvas><div id="aura" aria-hidden="true"></div><div class="floor" aria-hidden="true"></div>
 <nav aria-label="Sections"><div class="wrap">
-  <span class="logo">⚖ Lex<span class="gr">Guard</span></span>
+  <span class="logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iMTAyNCIgaGVpZ2h0PSIxMDI0IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkxleEd1YXJkIGxvZ28iPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJlZGdlIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2U2YzU4ZSIvPjxzdG9wIG9mZnNldD0iLjU1IiBzdG9wLWNvbG9yPSIjZmYzZDU3Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOWI2YmZmIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJiZyIgY3g9Ii41IiBjeT0iLjM1IiByPSIuOCI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzFkMTgzMyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA2MDYwYyIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9InVybCgjYmcpIi8+CiAgPHBhdGggZD0iTTI1NiA1NCBMNDI4IDExOCBWMjUwIEM0MjggMzUyIDM1NiA0MjQgMjU2IDQ2MCBDMTU2IDQyNCA4NCAzNTIgODQgMjUwIFYxMTggWiIgZmlsbD0iIzExMTExZCIgc3Ryb2tlPSJ1cmwoI2VkZ2UpIiBzdHJva2Utd2lkdGg9IjIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPGcgc3Ryb2tlPSIjZjRmMGU5IiBzdHJva2Utd2lkdGg9IjE4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiPgogICAgPHBhdGggZD0iTTI1NiAxNTAgVjM1MiIvPgogICAgPHBhdGggZD0iTTIwNCAzNTYgSDMwOCIvPgogICAgPHBhdGggZD0iTTE1MiAxODQgSDM2MCIvPgogICAgPHBhdGggZD0iTTE2MCAxODggTDEyOCAyNjYgTTE2MCAxODggTDE5MiAyNjYiLz4KICAgIDxwYXRoIGQ9Ik0zNTIgMTg4IEwzMjAgMjY2IE0zNTIgMTg4IEwzODQgMjY2Ii8+CiAgPC9nPgogIDxwYXRoIGQ9Ik0xMjIgMjY2IEgxOTggQzE5NCAyOTIgMTc4IDMwNCAxNjAgMzA0IEMxNDIgMzA0IDEyNiAyOTIgMTIyIDI2NiBaIiBmaWxsPSIjM2RkYzg0Ii8+CiAgPHBhdGggZD0iTTMxNCAyNjYgSDM5MCBDMzg2IDI5MiAzNzAgMzA0IDM1MiAzMDQgQzMzNCAzMDQgMzE4IDI5MiAzMTQgMjY2IFoiIGZpbGw9IiNmZjNkNTciLz4KICA8Y2lyY2xlIGN4PSIyNTYiIGN5PSIxNTAiIHI9IjIwIiBmaWxsPSIjZTZjNThlIi8+Cjwvc3ZnPgo=" alt="" width="30" height="30">Lex<span class="gr">Guard</span></span>
   <a href="#top">Verdict</a><a href="#risk">Risk map</a><a href="#clauses">Clauses</a><a href="#negotiate">Negotiate</a><a href="#missing">Missing</a><a href="#load">Load yours</a>
   <span class="spacer"></span>
   <button id="plain" aria-pressed="false">Plain English</button>
