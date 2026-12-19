@@ -1,8 +1,9 @@
 # Worked example: one clause from a hostile employment agreement
 
-Input excerpt (NovaTech Solutions, Delaware): "Employee hereby assigns to the Company all right, title,
-and interest in ... any and all inventions ... whether conceived on Employee's personal time, using
-Employee's personal equipment, or unrelated to the Company's business ..."
+Input excerpt (NovaTech Solutions, Delaware; "..." marks omitted words): "Employee hereby assigns to the
+Company all right, title, and interest in and to any and all inventions, ... This assignment applies
+regardless of whether such Inventions are conceived or developed on Employee's personal time, using
+Employee's personal equipment, or are unrelated to the Company's business, ..."
 
 ### Overreaching IP Assignment (critical, confidence: high) - IP - not market standard
 > "...applies regardless of whether such Inventions are conceived or developed on Employee's personal

@@ -1,7 +1,7 @@
 # Report template
 
 ```
-## Verdict: <Do not sign as written | Negotiate before signing | Mostly fine, small edits | Looks fair>
+## Verdict: <by score: 1-25 Do not sign as written | 26-50 Negotiate before signing | 51-75 Fix a few things first | 76-99 Looks fair>
 Contract: <type> | You: <signer> | Other party: <party> | Jurisdiction: <jx or Not specified>
 Health score: <n>/100 (<risk level>) | Clauses: <total> (<c> critical, <h> high, <m> medium, <l> low)
 
