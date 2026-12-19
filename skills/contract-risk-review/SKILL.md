@@ -70,6 +70,12 @@ Order clauses by severity (critical first), then by their position in the contra
 (sorted by severity), then a detailed section per critical or high clause, then plain-English summary,
 then the disclaimer. Use the template in `references/output-template.md`.
 
+**Visual report (when you can create files).** Offer, or produce on request, an interactive HTML report:
+build the JSON described below, then copy `assets/report.html` and replace the single `__REVIEW_JSON__`
+placeholder with it, writing every `<` inside the JSON as `\u003c` so contract text cannot break out of
+the data block. Change nothing else in the template. It works offline, with no network requests. If you
+cannot create files, give the text report instead.
+
 If the user asks for JSON, or wants to feed an app, emit exactly the schema in
 `references/output-schema.json` (it includes `confidence` per clause and a `missingProtections` list): raw JSON only, with counts matching the clauses array and sequential
 ids (`clause_01`, `clause_02`, ...). Critical and high clauses require exactly 3 `consequences` and a

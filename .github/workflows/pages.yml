@@ -26,6 +26,8 @@ jobs:
       # Only site/ is published; docs/ and source stay out of the page.
       - name: Package the skill
         run: cd skills && zip -r ../site/contract-risk-review.zip contract-risk-review
+      - name: Build the web app
+        run: python3 site/build.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

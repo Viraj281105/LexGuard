@@ -1,0 +1,415 @@
+{
+ "contractType": "Employment agreement",
+ "partiesInvolved": {
+  "signerParty": "Alex Taylor (Employee)",
+  "otherParty": "NovaTech Solutions Inc. (Company)"
+ },
+ "jurisdiction": "Delaware governing law (Section 11.2); employee's home state not stated",
+ "overallScore": 14,
+ "riskLevel": "critical",
+ "vitals": {
+  "financialRisk": 75,
+  "privacyExposure": 92,
+  "powerBalance": 92,
+  "exitFreedom": 90,
+  "ipOwnershipRisk": 93
+ },
+ "summary": {
+  "legal": "Do not sign as written. Four critical clauses (blanket invention assignment in Article 4, a 24-month nationwide non-compete in Article 5, monitoring of personal devices and personal accounts in Article 7, and unilateral compensation modification in Article 9) plus three high clauses (Articles 6, 8 and 10) give a penalty of 108 and a health score of 14 after a -5 vitals adjustment. The text appears incomplete: Exhibit A (prior inventions) is not attached, the Effective Date is undefined, and the date, address and signature blocks are blank. Section 3.1 (at-will) also conflicts with the 12-month renewing term in Article 8. Enforceability of several clauses depends on the employee's state, which is unknown. Informational analysis only, not legal advice.",
+  "plainEnglish": "As written, this contract lets the company own almost anything you invent, even on your own time. It stops you working in tech anywhere in the US for two years after you leave. It lets them snoop on your personal phone and email, cut your pay with 30 days' notice, and fine you $50,000 every time you say something negative about them for the rest of your life. Ask for big changes before you sign, and have a lawyer look at it."
+ },
+ "totalClauses": 12,
+ "criticalCount": 4,
+ "highCount": 3,
+ "mediumCount": 2,
+ "lowCount": 3,
+ "clauses": [
+  {
+   "id": "clause_01",
+   "title": "Assignment of all inventions, including personal-time work",
+   "category": "IP",
+   "severity": "critical",
+   "originalText": "4.1 Assignment of Inventions. Employee hereby assigns to the Company all right, title, and interest in and to any and all inventions, discoveries, designs, developments, improvements, software, source code, algorithms, data, documentation, creative works, and other intellectual property (collectively, \"Inventions\") that Employee may conceive, develop, or reduce to practice, whether alone or jointly with others, during the term of Employee's employment with the Company. This assignment applies regardless of whether such Inventions are conceived or developed on Employee's personal time, using Employee's personal equipment, or are unrelated to the Company's business, and applies to all Inventions that Employee creates during the period of employment, irrespective of the location or circumstances of creation. The sole exception shall be for Inventions that Employee can prove, through written documentation submitted to and acknowledged by the Company prior to the commencement of employment, were conceived and reduced to practice by Employee before the start date of employment and which are listed on Exhibit A attached hereto. Employee agrees to execute all documents and take all actions necessary to perfect the Company’s ownership of such Inventions.",
+   "legalExplanation": "Present-tense assignment (\"hereby assigns\") of everything the employee creates during employment, with no link to the Company's business, working time or resources. The only carve-out is work fully reduced to practice before the start date and listed on Exhibit A, which is not attached. Many jurisdictions limit assignment of personal-time inventions unrelated to the employer, so ask whether this is enforceable where you live and check local law. The signer should assume it will be applied as written.",
+   "plainEnglish": "Anything you invent or write while you work there belongs to the company. That includes side projects on weekends with your own laptop that have nothing to do with their business.",
+   "isIndustryStandard": false,
+   "courtroom": {
+    "prosecution": "The clause captures hobby projects, open-source work, books, apps and startups built on the employee's own time and equipment. It also covers work unrelated to the Company, and the prior-work exception is narrow and depends on an Exhibit A that is not attached.",
+    "defense": "The Company has a legitimate interest in owning work product created for it and in avoiding disputes over what was built where, especially for a senior software engineer with access to confidential systems.",
+    "verdict": "Refuse as written. Negotiate a carve-out for inventions made on your own time, with your own equipment and unrelated to the Company's business, and attach a full Exhibit A of prior work."
+   },
+   "consequences": [
+    {
+     "scenario": "You build a side app on weekends with your own laptop and later try to launch it as a startup.",
+     "outcome": "The Company could claim ownership of the code and block or demand a share of the product. Legal defence or buy-back could cost roughly $20,000-$100,000+ depending on the value of the product and whether the claim is contested.",
+     "severity": "critical"
+    },
+    {
+     "scenario": "You have older personal projects or open-source libraries that are not listed on Exhibit A, or Exhibit A is never attached or acknowledged before the start date.",
+     "outcome": "Those projects may fall outside the only exception, and you may have to prove prior ownership. You could lose control of work that is part of your portfolio or income.",
+     "severity": "high"
+    },
+    {
+     "scenario": "You write a technical book, course or blog tooling in your spare time during employment.",
+     "outcome": "The Company could assert ownership of the creative works and any revenue they generate, and the covenant to \"execute all documents\" could be used to compel you to sign over rights.",
+     "severity": "high"
+    }
+   ],
+   "negotiationPunch": {
+    "original": "This assignment applies regardless of whether such Inventions are conceived or developed on Employee's personal time, using Employee's personal equipment, or are unrelated to the Company's business",
+    "suggested": "This assignment applies only to Inventions that (a) relate to the Company's business or actual or demonstrably anticipated research or development, or (b) result from work performed for the Company or with the Company's equipment, supplies, facilities or Confidential Information. Inventions developed entirely on Employee's own time without such resources and unrelated to the Company's business are excluded and remain the property of Employee.",
+    "reasoning": "Limits the assignment to work connected to the job, which protects the Company's legitimate interest without taking your personal projects."
+   },
+   "confidence": "medium"
+  },
+  {
+   "id": "clause_02",
+   "title": "24-month nationwide non-compete covering all software and technology work",
+   "category": "NonCompete",
+   "severity": "critical",
+   "originalText": "5.1 Restrictive Covenant. During the term of employment and for a period of twenty-four (24) months following the termination of Employee's employment for any reason (whether voluntary or involuntary), Employee shall not, directly or indirectly, as an employee, consultant, owner, partner, director, officer, advisor, or in any other capacity, work for, provide services to, or have any ownership interest in any company, startup, individual, or entity that is engaged in the development, marketing, or distribution of software, technology products, digital services, or any business that competes with the Company's business, anywhere within the geographic boundaries of the United States of America. This restriction applies to all forms of employment, including but not limited to full-time employment, part-time employment, freelancing, independent contracting, and advisory roles, regardless of whether such activities are compensated. Employee acknowledges that the Company’s business is national in scope and that this restriction is reasonable and necessary to protect the Company’s legitimate business interests.",
+   "legalExplanation": "A 24-month, US-wide restraint that applies even if the Company fires the employee and that covers essentially all software and technology work, not just direct competitors. It has no garden-leave pay and no narrowing to the employee's actual role. Is a 24-month nationwide non-compete enforceable where you live? Confirm with a local lawyer before relying on this clause, because some states void or limit non-competes and others apply reasonableness tests.",
+   "plainEnglish": "For two years after you leave, for any reason, even if they fire you, you cannot work in tech anywhere in the US. That includes freelancing, advising, or owning a small share in a tech company. They do not have to pay you during that time.",
+   "isIndustryStandard": false,
+   "courtroom": {
+    "prosecution": "The restriction covers all software and technology, the whole country and two years, and applies even after a layoff or termination without cause. For a software engineer it could mean being locked out of the whole job market with no pay.",
+    "defense": "The Company can argue it needs to protect trade secrets and customer relationships from a senior engineer, and the employee acknowledged the national scope.",
+    "verdict": "Refuse as written. Negotiate to a short (for example 3-6 months), narrow restriction on direct competitors only, with pay during the restriction, no application if you are laid off, or replace it with a confidentiality and non-solicit clause."
+   },
+   "consequences": [
+    {
+     "scenario": "You are laid off after 14 months and look for a similar software job at any tech company.",
+     "outcome": "The Company could threaten to enforce the covenant against you and your new employer, delaying or blocking offers. Months without income could cost roughly $12,000-$75,000 in lost pay depending on how long the search is blocked.",
+     "severity": "critical"
+    },
+    {
+     "scenario": "You resign to join a startup or take freelance contracts.",
+     "outcome": "The Company could seek an injunction and damages against you and the new employer. Litigation could cost roughly $25,000-$150,000, and the new employer may withdraw the offer.",
+     "severity": "critical"
+    },
+    {
+     "scenario": "You want to take a small advisory role or hold equity in a friend's tech startup.",
+     "outcome": "Even unpaid advisory work and any ownership interest are covered, so the Company could claim a breach for activity that does not harm it.",
+     "severity": "high"
+    }
+   ],
+   "negotiationPunch": {
+    "original": "work for, provide services to, or have any ownership interest in any company, startup, individual, or entity that is engaged in the development, marketing, or distribution of software, technology products, digital services, or any business that competes with the Company's business, anywhere within the geographic boundaries of the United States of America",
+    "suggested": "work in a role substantially similar to Employee's role at the Company for a Direct Competitor, defined as a named list of companies that offer products materially competing with the Company's primary product, within the same territory where Employee actually worked, for six (6) months following termination. This restriction does not apply if the Company terminates Employee without Cause, and the Company shall pay Employee base salary during any period the restriction is enforced.",
+    "reasoning": "Narrows the restraint to real competitors, a short period and paid time, which is what a court would call reasonable."
+   },
+   "confidence": "low"
+  },
+  {
+   "id": "clause_03",
+   "title": "Monitoring of personal devices and personal accounts",
+   "category": "Privacy",
+   "severity": "critical",
+   "originalText": "7.1 Consent to Monitoring. The Employee acknowledges and agrees that the Company reserves the right to monitor, intercept, review, access, and record all activity and communications occurring on or through any device that is connected to the Company's networks, systems, or infrastructure, including personally-owned mobile phones, laptops, tablets, and other electronic devices when such devices are used to access Company email, networks, or services. The Company may also monitor the contents of any personal email accounts or messaging applications that are accessed via a device connected to Company WiFi or networks. Employee expressly consents to such monitoring and acknowledges that the Company may, at its sole discretion, collect, store, and retain any data, communications, files, or logs obtained through such monitoring for an indefinite period of time, and may use such data for any business purpose, including disciplinary action, without further notice or consent. Employee waives any expectation of privacy with respect to any activity on Company networks or systems and with respect to any personal device or account accessed on Company networks.",
+   "legalExplanation": "Broad consent to intercept and record the contents of personal devices and personal email or messaging accounts, with indefinite retention, any business purpose and no notice. Monitoring of work systems is common; reading the contents of personal accounts is not. Interception and consent rules vary by state and country, so check local law on how far this consent holds.",
+   "plainEnglish": "If your own phone or laptop touches their network or WiFi, they can read and record what you do, including your personal email and messages, keep it forever, and use it against you. You give up your privacy rights on those devices.",
+   "isIndustryStandard": false,
+   "courtroom": {
+    "prosecution": "The clause reaches the contents of personal email and messaging apps, such as banking, medical and family messages, with no purpose limit, no retention limit and no notice.",
+    "defense": "The Company has a real need to monitor its own networks for security and to prevent data leaks, and employees can avoid the issue by not connecting personal devices.",
+    "verdict": "Refuse as written. Negotiate monitoring limited to Company-owned devices and work accounts, with a stated purpose, a retention limit, notice, and an explicit exclusion of personal accounts."
+   },
+   "consequences": [
+    {
+     "scenario": "You check your personal email or banking app on your phone while on the office WiFi.",
+     "outcome": "The Company could capture and store your personal messages, passwords or financial details indefinitely. A data breach on their side could expose them, with identity-theft clean-up costs of roughly $1,000-$10,000.",
+     "severity": "critical"
+    },
+    {
+     "scenario": "You message a lawyer, doctor or family member from a personal device on Company WiFi.",
+     "outcome": "Private or privileged communications could be collected and read, and you have waived your expectation of privacy.",
+     "severity": "high"
+    },
+    {
+     "scenario": "A dispute arises (for example a pay or discrimination complaint).",
+     "outcome": "The Company could mine years of retained personal data for \"disciplinary action\" or use it as leverage against you without further notice.",
+     "severity": "high"
+    }
+   ],
+   "negotiationPunch": {
+    "original": "The Company may also monitor the contents of any personal email accounts or messaging applications that are accessed via a device connected to Company WiFi or networks.",
+    "suggested": "The Company may monitor Company-owned devices and Company accounts for security and legitimate business purposes only, with prior written notice of the monitoring policy. The Company shall not access the contents of Employee's personal devices, personal email accounts or personal messaging applications, and shall delete monitoring data within ninety (90) days unless needed for an active investigation.",
+    "reasoning": "Keeps legitimate security monitoring of company systems while protecting your personal accounts and capping data retention."
+   },
+   "confidence": "medium"
+  },
+  {
+   "id": "clause_04",
+   "title": "Company may cut pay, bonus, equity and benefits on 30 days' notice",
+   "category": "Financial",
+   "severity": "critical",
+   "originalText": "9.1 Right to Modify Compensation. The Company reserves the right, in its sole discretion, to modify the Employee's base salary, bonus structure, equity vesting schedule, and benefits at any time upon providing the Employee with thirty (30) days' written notice of such modification. Such modifications may include decreases in base salary, elimination or reduction of bonus opportunities, changes to vesting terms including acceleration or forfeiture provisions, and reduction or elimination of benefits. The Employee's continued performance of services for the Company after the expiration of the notice period shall constitute the Employee's acceptance of the modified compensation terms, and the Employee waives any right to object or claim constructive termination based on such modifications.",
+   "legalExplanation": "A unilateral right to reduce every element of pay, including base salary and vesting, with no floor and no limit. Continuing to work counts as acceptance and constructive termination claims are waived, so the signer's only exit is to quit into a 24-month non-compete. Section 11.6 repeats the carve-out from the mutual-amendment rule. This turns the stated $150,000 salary and equity into promises the Company can change at will.",
+   "plainEnglish": "They can lower your salary, cancel your bonus, change your stock vesting or cut your benefits whenever they want with 30 days' notice. If you keep working, you are treated as agreeing, and you cannot complain.",
+   "isIndustryStandard": false,
+   "courtroom": {
+    "prosecution": "Pay terms in Article 2 are illusory because the Company can rewrite them at will, and the employee cannot leave without hitting the non-compete and forfeiting unvested equity.",
+    "defense": "Companies want flexibility to reorganise compensation for business reasons, and at-will employment already lets either side end the relationship.",
+    "verdict": "Refuse as written. Negotiate to remove it, or require your written consent, a cap on any reduction (for example no more than 10% and not below the starting salary), and no change to vested or granted equity."
+   },
+   "consequences": [
+    {
+     "scenario": "The Company cuts base salary by 30% with 30 days' notice.",
+     "outcome": "You must accept it or quit. On a $150,000 salary this could cost roughly $45,000 per year, and quitting triggers the non-compete.",
+     "severity": "critical"
+    },
+    {
+     "scenario": "The Company changes the vesting terms or adds forfeiture provisions before your one-year cliff.",
+     "outcome": "The 25,000 options could be delayed or forfeited. The lost value depends on the share price and could be tens of thousands of dollars or more.",
+     "severity": "high"
+    },
+    {
+     "scenario": "You resign after a large cut and claim you were constructively dismissed.",
+     "outcome": "You have waived the right to object or claim constructive termination, so you may lose severance-type or unemployment-related arguments.",
+     "severity": "high"
+    }
+   ],
+   "negotiationPunch": {
+    "original": "The Company reserves the right, in its sole discretion, to modify the Employee's base salary, bonus structure, equity vesting schedule, and benefits at any time upon providing the Employee with thirty (30) days' written notice of such modification.",
+    "suggested": "The Company may not reduce Employee's base salary, or change the terms of any granted equity, without Employee's written consent. The Company may modify bonus programs and benefit plans only on a company-wide basis, on at least ninety (90) days' written notice, and without reducing benefits already earned.",
+    "reasoning": "Makes the salary and equity promised in Article 2 real, while still giving the Company room to adjust company-wide plans."
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "clause_05",
+   "title": "Binding arbitration with split costs and class and jury waivers",
+   "category": "Arbitration",
+   "severity": "high",
+   "originalText": "6.1 Binding Arbitration. Any and all disputes, claims, or controversies arising out of or relating to this Agreement, Employee's employment with the Company, or the termination thereof, shall be resolved exclusively through final and binding arbitration administered by the American Arbitration Association in Wilmington, Delaware. The arbitration shall be conducted on an individual basis only. Employee expressly waives the right to bring any claim as a class, collective, or representative action, and the arbitrator shall have no authority to hear or preside over any such action. Employee further waives the right to a trial by jury for any dispute covered by this Agreement. The costs of the arbitration, including the arbitrator's fees, shall be split equally between the Company and the Employee, with each party bearing its own attorney's fees unless otherwise required by law. The decision of the arbitrator shall be final and binding, and judgment on the award may be entered in any court having jurisdiction.",
+   "legalExplanation": "Mandatory individual arbitration of all employment disputes at the Company's home venue, with no jury, no class or collective claims, and the employee paying half the arbitrator's fees. Arbitration agreements are common, but employee-paid forum costs and a distant venue are one-sided. Whether statutory claims can be arbitrated, and how fees are treated, depends on your state's law, so check local law.",
+   "plainEnglish": "If you have a problem with them, even about pay or being fired, you cannot go to court or join other employees. You must go to private arbitration in Delaware and pay half of the arbitrator's fees.",
+   "isIndustryStandard": false,
+   "courtroom": {
+    "prosecution": "Splitting arbitrator fees makes small claims uneconomical for the employee, and the Wilmington venue and class waiver favor the Company, which is a repeat player.",
+    "defense": "Arbitration is usually faster and more private than court, and many employers use it to reduce litigation costs.",
+    "verdict": "Negotiate. Accept arbitration only if the Company pays the arbitrator and administrative fees, the venue is near where you work (or remote), and statutory claims and injunctive relief remain available."
+   },
+   "consequences": [
+    {
+     "scenario": "You are not paid a bonus or wages you believe you earned and want to bring a claim.",
+     "outcome": "You must pay half the arbitrator's fees up front, which could be roughly $2,000-$15,000 or more depending on the case length, which may exceed the amount in dispute.",
+     "severity": "high"
+    },
+    {
+     "scenario": "Several employees suffer the same pay practice.",
+     "outcome": "You cannot join or bring a class or collective action, so each person must pursue a costly individual claim and many will not.",
+     "severity": "high"
+    },
+    {
+     "scenario": "You live outside Delaware and a dispute arises.",
+     "outcome": "You must travel to or attend proceedings in Wilmington, adding travel and lawyer costs of roughly $3,000-$10,000.",
+     "severity": "medium"
+    }
+   ],
+   "negotiationPunch": {
+    "original": "The costs of the arbitration, including the arbitrator's fees, shall be split equally between the Company and the Employee, with each party bearing its own attorney's fees unless otherwise required by law.",
+    "suggested": "The Company shall pay all arbitration administrative fees and the arbitrator's fees beyond the amount Employee would pay as a court filing fee. The arbitration shall take place in the county where Employee primarily works, or by video conference at Employee's election.",
+    "reasoning": "Prevents the cost of the forum from stopping you from bringing a valid claim."
+   },
+   "confidence": "medium"
+  },
+  {
+   "id": "clause_06",
+   "title": "Automatic 12-month renewal with 90-day non-renewal notice and covenants continuing",
+   "category": "Termination",
+   "severity": "high",
+   "originalText": "8.1 Term Renewal. The initial term of this Agreement shall be for a period of twelve (12) months commencing on the Effective Date (the \"Initial Term\"). Upon expiration of the Initial Term and each successive twelve-month term thereafter, this Agreement shall automatically renew for an additional twelve (12) month period (each a \"Renewal Term\") unless either party provides the other with written notice of non-renewal at least ninety (90) calendar days prior to the expiration of the then-current term. If a party fails to provide timely written notice as set forth herein, this Agreement shall automatically renew, and the Employee shall remain bound by all terms and conditions of this Agreement, including the restrictive covenants, for the duration of the Renewal Term. No renewal shall be effective unless written notice is delivered in accordance with Section 11.1 (Notices) of this Agreement.",
+   "legalExplanation": "A 12-month term that renews automatically unless written notice is given 90 days before expiry, delivered by personal delivery or certified mail. It conflicts with the at-will language in Section 3.1, which leaves unclear whether the employee can simply resign. \"Effective Date\" is not defined. The renewal also keeps the restrictive covenants running, so a missed notice window extends your lock-in.",
+   "plainEnglish": "The contract renews every year by itself unless you send a formal written notice at least 90 days early. If you miss that window, you stay bound by all the rules, including the restrictions, for another year.",
+   "isIndustryStandard": false,
+   "courtroom": {
+    "prosecution": "A strict notice window with formal delivery requirements can trap the employee in another term, and it clashes with the at-will clause so nobody knows what the exit rights really are.",
+    "defense": "Fixed terms with renewal give both sides predictability, and the notice right is mutual on its face.",
+    "verdict": "Negotiate. Make clear that employment is at-will and the employee can resign on 30 days' notice at any time, and delete or shorten the renewal notice period and tie it to email notice."
+   },
+   "consequences": [
+    {
+     "scenario": "You decide in month 10 that you want to leave, but the 90-day window has already passed.",
+     "outcome": "The Company could argue you are bound for another 12 months and claim breach if you leave, with potential exposure of up to a year of the Company's claimed losses.",
+     "severity": "high"
+    },
+    {
+     "scenario": "You send a non-renewal notice by email or to the wrong address.",
+     "outcome": "Under Section 11.1 the notice may not count, so the agreement renews and the restrictive covenants continue.",
+     "severity": "high"
+    },
+    {
+     "scenario": "The Company sends its own non-renewal notice 90 days before term end.",
+     "outcome": "Your employment ends at term end, and the 24-month non-compete begins, with no severance or notice pay in the contract.",
+     "severity": "medium"
+    }
+   ],
+   "negotiationPunch": {
+    "original": "If a party fails to provide timely written notice as set forth herein, this Agreement shall automatically renew, and the Employee shall remain bound by all terms and conditions of this Agreement, including the restrictive covenants, for the duration of the Renewal Term.",
+    "suggested": "Employment under this Agreement is at-will and Employee may resign at any time on thirty (30) days' written notice, which may be given by email. Any renewal does not extend Employee's obligations beyond the date employment ends.",
+    "reasoning": "Removes the lock-in and resolves the conflict between the at-will clause and the fixed renewing term."
+   },
+   "confidence": "medium"
+  },
+  {
+   "id": "clause_07",
+   "title": "Lifetime non-disparagement with $50,000 per incident",
+   "category": "General",
+   "severity": "high",
+   "originalText": "10.1 Perpetual Non-Disparagement. Employee covenants and agrees that during the term of employment and at all times thereafter, for the remainder of the Employee's natural life, Employee shall not make, publish, or communicate any disparaging, defamatory, negative, or critical statements, remarks, or comments about the Company, its products, services, business practices, employees, officers, directors, investors, or any other aspect of the Company's operations, whether made verbally, in writing, through social media, online platforms, or any other medium of communication. A violation of this Article shall cause irreparable harm for which the Company shall be entitled to injunctive relief and liquidated damages in the amount of Fifty Thousand Dollars ($50,000) per incident, which the parties agree is a reasonable pre-estimate of damages and not a penalty. The Employee acknowledges that this non-disparagement obligation survives termination of employment and is perpetual.",
+   "legalExplanation": "A lifetime ban on any \"negative or critical\" statement about almost anything related to the Company, backed by a fixed $50,000 per incident. The scope includes truthful and critical statements, which can sweep in reviews, reports of wrongdoing and discussion of working conditions. Some laws protect certain speech (such as reporting legal violations or discussing pay), so check local law on whether the clause can be enforced against those.",
+   "plainEnglish": "For the rest of your life you cannot say anything negative about the company, its products or its people, even if it is true. Each time you do, they can ask for $50,000.",
+   "isIndustryStandard": false,
+   "courtroom": {
+    "prosecution": "The clause is permanent, covers truthful criticism and has a fixed $50,000 penalty per statement that is far above any real loss, so it works as a gag.",
+    "defense": "The Company has a legitimate interest in protecting its reputation from false or malicious statements by a former insider.",
+    "verdict": "Negotiate. Limit it to knowingly false statements, a defined period (for example 12-24 months), mutual obligations, carve-outs for legal rights and truthful statements, and actual damages instead of $50,000 per incident."
+   },
+   "consequences": [
+    {
+     "scenario": "You post a negative review of a Company product on social media after leaving.",
+     "outcome": "The Company could claim $50,000 for that post, and each further post or comment could be treated as a separate incident.",
+     "severity": "high"
+    },
+    {
+     "scenario": "A recruiter or future employer asks you why you left and you give a candid answer.",
+     "outcome": "The Company could treat it as a breach and threaten claims, which could chill honest references and cost roughly $10,000-$50,000+ in legal fees to resist.",
+     "severity": "medium"
+    },
+    {
+     "scenario": "You want to warn colleagues or the public about a safety, legal or pay problem.",
+     "outcome": "The clause could be used to threaten you into silence, even where the law protects the speech, forcing you to litigate to prove it.",
+     "severity": "high"
+    }
+   ],
+   "negotiationPunch": {
+    "original": "for the remainder of the Employee's natural life, Employee shall not make, publish, or communicate any disparaging, defamatory, negative, or critical statements, remarks, or comments about the Company",
+    "suggested": "for twenty-four (24) months after termination, each party shall not knowingly make false and defamatory statements about the other. Nothing in this Agreement restricts truthful statements, statements required by law, reports to government agencies, or discussion of wages and working conditions. Remedies are limited to proven actual damages.",
+    "reasoning": "Protects against real defamation while preserving truthful speech and removing the lifetime term and the fixed penalty."
+   },
+   "confidence": "medium"
+  },
+  {
+   "id": "clause_08",
+   "title": "Exclusive employment and moonlighting ban",
+   "category": "NonCompete",
+   "severity": "medium",
+   "originalText": "1.3 Exclusive Employment. Employee agrees to devote Employee's full business time, attention, and best efforts to the business of the Company and shall not, during the term of this Agreement, engage in any other business activity without the Company's prior written consent.",
+   "legalExplanation": "A ban on any other business activity during the term without written consent. Full-time dedication is normal; barring all other business activity is broad, and together with Article 4 it means side projects need permission and may still be assigned to the Company.",
+   "plainEnglish": "You cannot do any other business or side work without written permission from the company.",
+   "isIndustryStandard": true,
+   "courtroom": {
+    "prosecution": "It prohibits any other business activity, including unrelated ventures, with no standard for when consent can be refused.",
+    "defense": "Employers reasonably expect full-time focus and no conflicts of interest from a full-time engineer.",
+    "verdict": "Accept with a small edit: limit it to activities that compete with the Company or interfere with your duties, and say consent will not be unreasonably withheld."
+   },
+   "consequences": [],
+   "negotiationPunch": null,
+   "confidence": "high"
+  },
+  {
+   "id": "clause_09",
+   "title": "At-will termination and return of property",
+   "category": "Termination",
+   "severity": "medium",
+   "originalText": "3.1 At-Will Employment. The employment relationship created by this Agreement is at-will and may be terminated by either party at any time, with or without cause or advance notice, subject to the notice provisions for non-renewal set forth in Article 8.\n3.2 Termination Obligations. Upon termination, the Employee shall return all Company property and materials.",
+   "legalExplanation": "At-will termination with no notice, no defined cause, no severance and no cure period, although it is made subject to Article 8, which creates a fixed renewing term. That contradiction makes the real exit rights unclear. The return-of-property clause is standard.",
+   "plainEnglish": "They can fire you any time without notice or a reason, and you can quit any time too, but another part of the contract says it renews yearly, so it is not clear how leaving really works.",
+   "isIndustryStandard": true,
+   "courtroom": {
+    "prosecution": "No notice pay or severance, and a 24-month non-compete follows any termination, so the employee carries all of the risk.",
+    "defense": "At-will employment is the default in the US and gives both sides flexibility.",
+    "verdict": "Negotiate: ask for a notice period or severance for termination without cause, and resolve the conflict with Article 8."
+   },
+   "consequences": [],
+   "negotiationPunch": null,
+   "confidence": "medium"
+  },
+  {
+   "id": "clause_10",
+   "title": "Position and duties",
+   "category": "General",
+   "severity": "low",
+   "originalText": "1.1 Title. The Employee shall serve as Senior Software Engineer, reporting to the Chief Technology Officer.\n1.2 Duties. Employee shall perform all duties and responsibilities customarily associated with such position, as well as such other duties as may be reasonably assigned by the Company from time to time.",
+   "legalExplanation": "Defines the title and reporting line and allows reasonable reassignment of duties. This is normal for an employment agreement.",
+   "plainEnglish": "You are a Senior Software Engineer reporting to the CTO, and they can give you other reasonable tasks.",
+   "isIndustryStandard": true,
+   "courtroom": {
+    "prosecution": "\"Other duties\" is open-ended, but it is limited to what is reasonable.",
+    "defense": "Roles evolve and employers need flexibility in assigning work.",
+    "verdict": "Accept."
+   },
+   "consequences": [],
+   "negotiationPunch": null,
+   "confidence": "high"
+  },
+  {
+   "id": "clause_11",
+   "title": "Base salary, discretionary bonus, equity and benefits",
+   "category": "Financial",
+   "severity": "low",
+   "originalText": "2.1 Base Salary. The Company shall pay Employee an annual base salary of $150,000, payable in accordance with the Company's standard payroll practices.\n2.2 Bonus. Employee may be eligible for an annual performance bonus of up to 15% of base salary, as determined by the Company in its sole discretion.\n2.3 Equity. Employee shall be granted 25,000 stock options under the Company's 2025 Equity Incentive Plan, which shall vest over a four-year period with a one-year cliff.\n2.4 Benefits. Employee shall be entitled to participate in the Company's standard employee benefit plans, subject to the terms and conditions of those plans.",
+   "legalExplanation": "A $150,000 salary, a discretionary bonus of up to 15%, 25,000 options on a four-year vest with a one-year cliff, and standard benefits. The terms on their own are within market practice, but their value is undermined by Article 9, which lets the Company change all of them. The option plan terms are not provided.",
+   "plainEnglish": "You get $150,000 a year, a possible bonus up to 15%, 25,000 stock options that vest over four years, and normal benefits. But Article 9 lets them change this.",
+   "isIndustryStandard": true,
+   "courtroom": {
+    "prosecution": "The bonus is entirely discretionary and the equity depends on plan terms that are not attached.",
+    "defense": "Discretionary bonuses and plan-governed equity are normal practice.",
+    "verdict": "Accept, once Article 9 is fixed, and ask to see the 2025 Equity Incentive Plan."
+   },
+   "consequences": [],
+   "negotiationPunch": null,
+   "confidence": "medium"
+  },
+  {
+   "id": "clause_12",
+   "title": "Boilerplate (notices, governing law, severability, entire agreement, waiver, amendment)",
+   "category": "General",
+   "severity": "low",
+   "originalText": "11.1 Notices. All notices, requests, and other communications under this Agreement must be in writing and delivered personally or sent by certified mail, return receipt requested, to the addresses set forth above or to such other address as a party may specify by notice. Notices shall be effective upon receipt.\n11.2 Governing Law. This Agreement shall be governed by and construed in accordance with the laws of the State of Delaware, without regard to its conflicts of law principles.\n11.3 Severability. If any provision of this Agreement is held to be invalid or unenforceable, such provision shall be modified to the minimum extent necessary to render it enforceable, and the remaining provisions shall continue in full force and effect.\n11.4 Entire Agreement. This Agreement constitutes the entire agreement between the parties with respect to the subject matter hereof and supersedes all prior agreements and understandings, whether written or oral.\n11.5 Waiver. The failure of either party to enforce any provision of this Agreement shall not constitute a waiver of that provision or the right to enforce it at any subsequent time.\n11.6 Amendment. This Agreement may not be amended except by a written instrument signed by both parties; provided, however, that the Company may unilaterally modify compensation and benefits as set forth in Article 9.",
+   "legalExplanation": "Standard general provisions. Two points matter: the severability clause lets a court narrow an over-broad restriction instead of voiding it, and Section 11.6 carves Article 9 out of the mutual-amendment rule. The notice method also governs the Article 8 non-renewal notice.",
+   "plainEnglish": "These are standard legal housekeeping terms: how to send notices, that Delaware law applies, and that this is the whole deal. The one catch is that they can change your pay without your signature.",
+   "isIndustryStandard": true,
+   "courtroom": {
+    "prosecution": "Severability lets a court rewrite an overbroad non-compete rather than strike it, and the amendment carve-out repeats the one-sided pay rule.",
+    "defense": "These provisions are routine in almost every employment agreement.",
+    "verdict": "Accept, once Article 9 and the notice method for non-renewal are fixed."
+   },
+   "consequences": [],
+   "negotiationPunch": null,
+   "confidence": "high"
+  }
+ ],
+ "missingProtections": [
+  {
+   "protection": "Severance or notice pay on termination without cause",
+   "whyItMatters": "The contract is at-will with no notice or severance, yet a 24-month non-compete applies after any termination, so a layoff leaves you without income and restricted."
+  },
+  {
+   "protection": "Paid garden leave or compensation during the non-compete period",
+   "whyItMatters": "Article 5 bars nearly all tech work for 24 months with no payment, which shifts the entire cost of the restriction to you."
+  },
+  {
+   "protection": "Carve-out for personal inventions made on your own time without Company resources",
+   "whyItMatters": "Article 4 expressly covers personal-time and unrelated work, so there is no protection for side projects or open-source work."
+  },
+  {
+   "protection": "Defined cause for termination",
+   "whyItMatters": "The contract does not define cause or give a cure period, so nothing limits when you can be dismissed or disciplined."
+  },
+  {
+   "protection": "Confidentiality clause limited in scope and time",
+   "whyItMatters": "No confidentiality obligation appears in the text. This is usually expected and can be used to replace the non-compete and non-disparagement with a narrower, fairer protection for the Company. Check whether it is in an attachment that was not provided."
+  },
+  {
+   "protection": "Attached Exhibit A (list of prior inventions) and the 2025 Equity Incentive Plan",
+   "whyItMatters": "The only IP exception depends on Exhibit A, and the option terms depend on the plan. Neither is attached, so the text may be incomplete and you cannot confirm what you keep or receive."
+  },
+  {
+   "protection": "Employee-side limits on monitoring data (purpose, retention, notice)",
+   "whyItMatters": "Article 7 allows indefinite retention and any business use of data collected from personal devices and accounts."
+  }
+ ],
+ "demo": true
+}
